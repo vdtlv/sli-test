@@ -1,5 +1,5 @@
 const scenes = [
- ['Главная','Каталог продуктов','Группы свёрнуты. Чтобы увидеть продукты, нужно открыть раздел.','Продукты сразу видны в таблице. Статус, тип и версия доступны без перехода в карточку.'],
+ ['Главная','Каталог продуктов','Группы свёрнуты. Чтобы увидеть продукты, нужно открыть раздел.','Продукты сразу видны в таблице. Статус, код и версия доступны без перехода в карточку.'],
  ['Выбор продукта','Продукты в продаже','В раскрытом разделе похожие продукты расположены в нескольких рядах карточек.','Фильтр оставляет продукты в продаже. Выделенная строка и панель справа помогают проверить код и версию перед открытием.'],
  ['Начало формы','Создание · Основная информация','Начало длинной формы открывается в боковой панели.','Форма занимает отдельную страницу. Слева видны этапы, а подписи остаются над заполненными полями.'],
  ['Конец формы','Создание · Правила и ограничения','В нижней части формы повторяются пары «Да / Нет».','Условия собраны по смыслу. Подписи объясняют последствия выбора, а перед созданием можно проверить параметры.'],
@@ -12,13 +12,22 @@ const pill=(text,kind='blue')=>'<span class="badge '+kind+'">'+text+'</span>'
 const cta=text=>'<span class="cta">'+text+'</span>'
 
 function productList(selected){
+ const states=[
+  ['В работе',1,'blue'],
+  ['В продаже',99,'green'],
+  ['Сняты с продажи · на сопровождении',13,'service'],
+  ['Сняты с продажи · обслуживание завершено',72,'gray']
+ ]
+ const totals=[['Все',states.reduce((sum,state)=>sum+state[1],0)],...states]
+ const filters=totals.map(([name,count],i)=>`<b class="${i===(selected?2:0)?'active':''}">${name.replace(' · ','<br>')}<span>${count}</span></b>`).join('')
  const products=[demoName,'Защита семьи','Активный капитал','Семейный резерв','Будущее детей','Фонд здоровья']
  const rows=products.map((name,i)=>{
-  const status=selected||i%2?pill('В продаже','green'):i===4?pill('Снят с продажи','gray'):pill('В работе')
+  const [label,,color]=states[selected?1:[1,0,2,1,3,1][i]]
+  const status=pill(label.replace('Сняты','Снят'),color)
   return `<tr class="${selected&&!i?'picked':''}"><td><b>${name}</b></td><td>${['ДСЖ','НСЖ','ИСЖ'][i%3]}-0${16+i}</td><td>${i%3+1}.0</td><td>${status}</td><td>›</td></tr>`
  }).join('')
  return `<div class="line"><strong>Продукты</strong>${cta('＋ Создать продукт')}</div>
- <div class="filters"><b class="${selected?'':'active'}">Все</b>В работе<b class="${selected?'active':''}">В продаже</b>Сняты с продажи</div>
+ <div class="filters">${filters}</div>
  <div class="split"><div class="sheet grow"><div class="line"><span class="box grow">⌕　Поиск по названию или коду</span><span class="box">Все типы　⌄</span></div>
  <table><thead><tr><th>Название ↑</th><th>Код</th><th>Версия</th><th>Статус</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
  ${selected?`<div class="sheet preview">${pill('В продаже','green')}<h3>${demoName}</h3>Код продукта<b>ДСЖ-016</b>Версия<b>1.0</b>Дата начала продаж<b>01.12.2026</b>${cta('Открыть карточку →')}</div>`:''}</div>`
@@ -43,6 +52,11 @@ function productCard(){
  </div><div class="sheet grow"><div class="line"><h3>Подготовка к продаже</h3><b>1 из 4</b></div>
  <div class="progress"></div><div class="tasks"><b class="saved">✓　Основная информация</b>○　Характеристики продукта<br>○　Программы страхования<br>○　Проверка параметров</div>${cta('Добавить характеристики →')}</div></div>`
 }
+const catalogHypothesis = `
+ <div><dt>Наблюдение</dt><dd>На главной видны только группы и счётчики. Чтобы сравнить версии, аналитик раскрывает группы и просматривает карточки по очереди.</dd></div>
+ <div><dt>Гипотеза</dt><dd>Если сразу показать продукты в таблице и сохранить счётчики по четырём статусам, аналитик быстрее найдёт нужную версию и реже перепутает продукты на сопровождении с теми, обслуживание которых завершено.</dd></div>
+ <div><dt>Как проверить</dt><dd>Попросим аналитиков в обоих вариантах найти заданную версию снятого с продажи продукта, который ещё сопровождается. Сравним время до верного выбора и долю ошибочных открытий.</dd></div>
+`
 function showExamples(){
  const [label,title,beforeText,afterText]=scenes[scene]
  $('#screens').innerHTML=scenes.map(([name],i)=>`<button data-scene="${i}" aria-pressed="${i===scene}">${name}</button>`).join('')
@@ -50,6 +64,9 @@ function showExamples(){
  $('#screenTitle').textContent=$('#zoomTitle').textContent=title
  $('#counter').textContent=(scene+1)+' / 5'
  $('#note').textContent=after?afterText:beforeText
+ $('#research').hidden=scene!==0
+ $('#research').innerHTML=scene===0?catalogHypothesis:''
+ $('#demoCounts').hidden=!after||scene>1
  $('[data-step="-1"]').innerHTML=$('[data-step="1"]').innerHTML=icon('right')
  $('#expand').innerHTML=icon('arrow')
  const content=scene<2?productList(scene===1):scene<4?creation(scene===3):productCard()

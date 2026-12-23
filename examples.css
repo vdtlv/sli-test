@@ -87,3 +87,15 @@ dialog .stage:has(.mock){width:850px}
 .mock .badge{white-space:nowrap}
 .mock .sheet{min-width:0}
 dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
+.service{background:#fff1d6;color:#86500b}
+.mock .filters{justify-content:space-between;gap:.4cqw;margin:.8cqw 0}
+.mock .filters b{display:flex;align-items:center;gap:.7cqw;padding:.5cqw .8cqw;font-size:1.32cqw;line-height:1.25}
+.mock .filters span{padding:.2cqw .6cqw;border-radius:2cqw;background:#e1e7ec;color:#445260;font-size:1.2cqw;font-variant-numeric:tabular-nums}
+.mock .filters .active span{background:#087966;color:white}
+#demoCounts{display:block;margin-top:10px}
+#research{margin:20px 0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 22px}
+#research div{display:grid;grid-template-columns:155px 1fr;gap:12px;padding:18px 0;line-height:1.55}
+#research div+div{border-top:1px solid var(--line)}
+#research dt{font-weight:500;color:var(--accent)}
+#research dd{margin:0;max-width:80ch}
+@media(max-width:760px){#research div{grid-template-columns:1fr;gap:5px}}
