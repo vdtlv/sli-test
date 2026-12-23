@@ -35,25 +35,46 @@ const patterns=['group','section','steps','validation','actions','modal']
 const keys=[...components,...patterns,...foundations]
 const link=(id,title,key=id)=>'<a href="#'+id+'">'+icon(key)+title+'</a>'
 const group=(name,ids)=>'<small>'+name+'</small>'+ids.map(id=>link(id,items[id][0])).join('')
-$('nav').innerHTML=link('overview','Обзор','grid')+link('examples','Примеры')+group('Основы',foundations)+group('Компоненты',components)+group('Паттерны',patterns)
+paths.hypotheses='M9 18h6m-5 3h4M9 15c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7z'
+$('nav').innerHTML=link('examples','Примеры')+link('hypotheses','Гипотезы')+
+ '<details id="design"><summary>'+icon('brand')+'Дизайн-система'+icon('down')+'</summary>'+
+ link('overview','Обзор','grid')+group('Основы',foundations)+group('Компоненты',components)+group('Паттерны',patterns)+'</details>'
 const search=$('.search input')
 function render(){
- const id=location.hash.slice(1)
+ const [id='examples',screen]=(location.hash.slice(1)||'examples').split('/')
  const query=search.value.toLowerCase().trim()
  const detail=!query && keys.includes(id)
  const examples=!query && id==='examples'
+ const audit=!query && id==='hypotheses'
+ const system=!examples&&!audit&&!query
+ $('#design').open=system
  $('#examples').hidden=!examples
- $('#catalog').hidden=$('.heading').hidden=examples
- if(examples)showExamples()
+ $('#hypotheses').hidden=!audit&&!query
+ $('.page').classList.toggle('search-results',!!query)
+ $('#catalog').hidden=$('.heading').hidden=examples||audit
+ if(examples){
+  if(/^[1-5]$/.test(screen)){scene=Number(screen)-1;after=false}
+  showExamples()
+ }
+ if(audit||query)showHypotheses(query)
  $('.heading').classList.toggle('single',detail)
- const title=examples?'Примеры':query?'Результаты поиска':detail?items[id][0]:'Обзор'
+ const title=examples?'Примеры':audit?'Гипотезы':query?'Результаты поиска':detail?items[id][0]:'Обзор'
  $('#crumb').textContent=title
- $('h2').textContent=detail||query?title:'Компоненты'
- $('.hero').hidden=!!(examples||query||detail)
+ $('.heading h2').textContent=detail||query?title:'Компоненты'
+ $('.hero').hidden=!system||detail
  $('.seg').hidden=detail
- document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',!query && a.hash==='#'+(detail||examples?id:'overview')))
+ document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',!query && a.hash==='#'+(detail||examples||audit?id:'overview')))
+ if(examples||audit){
+  $('#catalog').replaceChildren()
+  return
+ }
  const matches=keys.filter(k=>query?(k+" "+items[k].join(" ").replace(/<[^>]*>/g," ")).toLowerCase().includes(query):detail?k===id:true)
  $('#catalog').classList.toggle('detail',detail)
+ if(query&&!matches.length&&!$('#hypotheses').hidden){
+  $('#catalog').replaceChildren()
+  $('#catalog').hidden=$('.seg').hidden=true
+  return
+ }
  $('#catalog').innerHTML=matches.map(k=>{
  const [name,desc,example,more]=items[k]
  return (!query&&!detail&&k==='brand'?'<h2>Основы</h2>':!query&&!detail&&k==='group'?'<h2>Паттерны</h2>':'')+'<article class="'+k+'">'+(detail?'<p>'+desc+'</p>':'<a href="#'+k+'">'+name+icon('arrow')+'</a>')+'<div class="sample">'+example+'</div>'+(detail&&more?'<div class="sample">'+more+'</div>':'')+'</article>'

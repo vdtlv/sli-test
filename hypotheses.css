@@ -1,0 +1,47 @@
+nav summary{display:flex;align-items:center;gap:13px;padding:0 12px;border-radius:10px;cursor:pointer;height:41px;list-style:none}
+nav summary::-webkit-details-marker{display:none}
+nav summary:hover{background:var(--soft)}
+nav summary svg{color:var(--muted)}
+nav summary svg:last-child{margin-left:auto;width:16px}
+nav details[open] summary svg:last-child{transform:rotate(180deg)}
+nav details{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+nav details a:first-of-type{margin-top:6px}
+nav details:has([aria-current]) summary{color:var(--accent);font-weight:600}
+.hyp-header,.hyp-title,.hyp-links{display:flex;align-items:center;gap:12px}
+.hyp-header h1,.hyp-header h2{margin:0}
+.hyp-header>span,.hyp-title>span{display:grid;place-items:center;background:var(--mint);color:var(--accent);font-weight:600;border-radius:10px;min-width:32px;height:32px}
+.hyp-header>span{border-radius:24px;min-width:28px;height:26px}
+#hypotheses>p{margin:10px 0 24px;line-height:22px;max-width:80ch}
+#related,.search-results #hypotheses{margin-top:32px}
+.hyp-header a{margin-left:auto;color:var(--accent);font-weight:600}
+.hypothesis{margin-top:16px;padding:24px}
+.hyp-title h3{margin:0;font:600 20px/28px Display,Arial;letter-spacing:-.3px}
+.hyp-body{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;margin-top:18px;line-height:22px}
+.hyp-body p{color:var(--ink)}
+.hyp-body p+p{margin-top:12px}
+.hyp-body .assumption{color:var(--muted)}
+.hyp-links{margin-top:16px;gap:8px;flex-wrap:wrap}
+.hyp-links a{background:var(--soft);padding:6px 10px;border-radius:8px;font-size:13px;gap:6px}
+.hyp-links a:hover{background:var(--mint)}
+.hyp-links svg{width:15px;height:15px}
+.metrics{border-left:1px solid var(--line);padding-left:24px}
+.metrics h4{margin:0 0 8px;font:600 14px/20px Display,Arial}
+.metrics ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.metrics li{display:flex;align-items:baseline;gap:8px}
+.metrics li span{color:var(--accent);font:600 17px/20px Arial}
+#test-plan{margin-top:24px}
+#test-plan summary{color:var(--accent);cursor:pointer;font-weight:600}
+@media(max-width:1050px){
+ .hyp-body{grid-template-columns:1fr;gap:16px}
+ .metrics{border:0;border-top:1px solid var(--line);padding:16px 0 0}
+}
+@media(max-width:600px){
+ .hypothesis{padding:16px}
+ .hyp-title{align-items:flex-start}
+ .hyp-title h3{font-size:17px;line-height:23px}
+ .hyp-header{flex-wrap:wrap;gap:8px}
+ .hyp-header h2{font-size:18px}
+ .hyp-header a{font-size:13px}
+ .hyp-body{margin-top:12px}
+}
+#hypotheses,#examples{scroll-margin-top:110px}

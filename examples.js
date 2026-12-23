@@ -19,7 +19,9 @@ function showExamples(){
  $('#screenTitle').textContent=$('#zoomTitle').textContent=title
  $('#counter').textContent=(scene+1)+' / 5'
  $('#note').textContent=after?afterText:beforeText
- $('#research').hidden=scene!==0
+ const cards=hypothesisCards(scene)
+ $('#related').innerHTML=`<div class="hyp-header"><h2>Гипотезы экрана</h2><span>${cards.length}</span><a href="#hypotheses">Все гипотезы ${icon('right')}</a></div>${cards.join('')}`
+ $('#test-plan').hidden=scene!==0
  $('#research').innerHTML=scene===0?catalogHypothesis:''
  $('#demoCounts').hidden=!after||scene>1
  $('[data-step="-1"]').innerHTML=$('[data-step="1"]').innerHTML=icon('right')
@@ -41,6 +43,7 @@ document.addEventListener('click',e=>{
  if(mode!==undefined)after=mode==='1'
  if(index!==undefined)scene=Number(index)
  if(step)scene=(scene+Number(step)+scenes.length)%scenes.length
+ if(index!==undefined||step)history.replaceState(null,'','#examples/'+(scene+1))
  const parent=button.parentNode
  showExamples()
  if(!button.isConnected)parent.querySelector('[aria-pressed=true]').focus({preventScroll:true})
