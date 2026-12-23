@@ -43,21 +43,26 @@ const items = {
  type:['Типографика','SB Sans Display для заголовков, SB Sans Text для текста и подписей. При отсутствии шрифта используется Arial.','<strong>Аа Бб Вв</strong> <span>Фабрика продуктов</span>','<h2>Заголовок · 24/32</h2><span>Текст · 14/20</span><small>Подпись · 12/16</small>'],
  sizes:['Отступы','Базовый шаг сетки — 4 пикселя.',[4,8,12,16,24,32,48].map(n=>'<div class="size"><b style="width:'+n+'px"></b>'+n+'</div>').join('')]
 }
+paths.examples='M3 5h18v14H3zM12 5v14M6 9h3m6 0h3'
 const keys=Object.keys(items)
 const link=(id,title,key=id)=>'<a href="#'+id+'">'+icon(key)+title+'</a>'
 const group=(name,ids)=>'<small>'+name+'</small>'+ids.map(id=>link(id,items[id][0])).join('')
-$('nav').innerHTML=link('overview','Обзор','grid')+group('Основы',keys.slice(6))+group('Компоненты',keys.slice(0,6))
+$('nav').innerHTML=link('overview','Обзор','grid')+link('examples','Примеры')+group('Основы',keys.slice(6))+group('Компоненты',keys.slice(0,6))
 const search=$('.search input')
 function render(){
  const id=location.hash.slice(1)
  const query=search.value.toLowerCase().trim()
  const detail=!query && keys.includes(id)
- const title=query?'Результаты поиска':detail?items[id][0]:'Обзор'
+ const examples=!query && id==='examples'
+ $('#examples').hidden=!examples
+ $('#catalog').hidden=$('.heading').hidden=examples
+ if(examples)showExamples()
+ const title=examples?'Примеры':query?'Результаты поиска':detail?items[id][0]:'Обзор'
  $('#crumb').textContent=title
  $('h2').textContent=detail||query?title:'Компоненты'
- $('.hero').hidden=!!(query||detail)
+ $('.hero').hidden=!!(examples||query||detail)
  $('.seg').hidden=detail
- document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',!query && a.hash==='#'+(detail?id:'overview')))
+ document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',!query && a.hash==='#'+(detail||examples?id:'overview')))
  const matches=keys.filter(k=>query?(k+" "+items[k].join(" ").replace(/<[^>]*>/g," ")).toLowerCase().includes(query):detail?k===id:true)
  $('#catalog').classList.toggle('detail',detail)
  $('#catalog').innerHTML=matches.map(k=>{
@@ -70,6 +75,7 @@ window.onhashchange=reset
 search.oninput=()=>{render();window.scrollTo(0,0)}
 search.onkeydown=e=>{if(e.key==='Enter'){document.body.classList.remove('open');search.blur()}}
 document.onkeydown=e=>{
+ if($('dialog').open)return
  if(e.key==='Escape') reset()
  if(e.key==='/' && e.target.tagName!=='INPUT'){e.preventDefault();document.body.classList.add('open');search.focus()}
 }

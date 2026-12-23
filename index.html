@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Дизайн-система · Фабрика продуктов</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="examples.css">
 <aside>
 <a class="brand" href="#overview"><svg viewBox="0 0 36 36" width="36"><path fill="#077662" d="M1 24 18 15 35 24 18 34Z"/><path fill="#10b69c" d="M1 17 18 8 35 17 18 27Z"/><path fill="#48dfbd" d="M1 10 18 1 35 10 18 20Z"/></svg>Фабрика продуктов</a>
 <label class="search"><i data-i="search"></i><input type="search" aria-label="Поиск по библиотеке" placeholder="Поиск"><kbd>/</kbd></label>
@@ -16,8 +17,25 @@
 <section class="hero"><div class="version">UI KIT <span>v1.0</span></div><h1>Дизайн-система</h1><p>Компоненты и стили для сервиса<br>«Фабрика продуктов»</p></section>
 <div class="heading"><h2></h2><div class="seg"><button data-i="grid" aria-label="Сетка" title="Сетка"></button><button data-i="list" aria-label="Список" title="Список"></button></div></div>
 <div id="catalog"></div>
+<section id="examples" hidden>
+<div class="ex-head"><h1>Примеры</h1><div class="comparison"></div></div>
+<div id="screens"></div>
+<div class="gallery">
+<div class="toolbar">
+<button data-step="-1" aria-label="Предыдущий экран"></button>
+<span id="counter"></span>
+<button data-step="1" aria-label="Следующий экран"></button>
+<b id="screenTitle"></b>
+<button id="expand" aria-label="Увеличить макет" title="Увеличить макет"></button>
+</div>
+<div class="stage"></div>
+</div>
+<p id="note" aria-live="polite"></p>
+<dialog aria-label="Увеличенный макет"><div class="toolbar"><b id="zoomTitle"></b><div class="comparison"></div><button id="closeZoom" aria-label="Закрыть">×</button></div><div class="stage"></div></dialog>
+</section>
 </div>
 </main>
 <div id="toast" role="status"></div>
+<script src="examples.js"></script>
 <script src="app.js"></script>
 </html>
