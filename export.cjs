@@ -7,11 +7,11 @@ const css=['style.css','examples.css','screens/screen.css'].map(read).join('\n')
  .replace(/url\((fonts\/[^)]+)\)/g,(_,p)=>'url(data:font/woff2;base64,'+embed(p)+')')
 fs.mkdirSync('../HTML',{recursive:true})
 const names=['catalog','selection','creation','rules','product']
-names.push('errors','dependent','review')
+names.push('errors','dependent','review','checks')
 names.forEach((slug,n)=>{
-const i=[0,1,2,3,4,2,3,3][n]
+const i=[0,1,2,3,4,2,3,3,3][n]
 const [w,h]=sizes[i],height=Math.round(1440*h/w)
-const title=['Ошибки заполнения','Зависимые поля','Проверка данных'][n-5]||read('screens/'+(i+1)+'.html').match(/<title>(.*?)<\/title>/)[1]
+const title=['Ошибки заполнения','Зависимые поля','Проверка данных','Правила оформления'][n-5]||read('screens/'+(i+1)+'.html').match(/<title>(.*?)<\/title>/)[1]
 const content=markup(i,title,n>4?slug:'')
  .replace('src="logo.svg"','src="data:image/svg+xml;base64,'+embed('logo.svg')+'"')
 

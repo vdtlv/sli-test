@@ -57,7 +57,7 @@ const fields=[
  ['Тип продукта',kinds.slice(1),''],
  ['Дата создания','date','2026-12-05']
  ],[
- ['Групповой полис'],['Инвестиционный полис'],['Обязательность застрахованного',['Да','Нет'],'Да'],['Обязательность сегмента'],
+ ['Групповой полис'],['Инвестиционный полис'],['Обязательность застрахованного',null,'Да'],['Обязательность сегмента'],
  ['Признак продукта',['Массовый','Индивидуальный'],'Массовый'],['Кредитный продукт'],['Тип продукта для отчетности',['Страхование жизни','НС'],'Страхование жизни'],['Присутствует ДИД']
  ],[
  ['Валюта по умолчанию',['Российский рубль','Юань'],'Российский рубль'],['Банк по умолчанию (продавец)','text','ПАО СБЕРБАНК'],
@@ -67,7 +67,7 @@ const fields=[
  ['Меняется застрахованный в убытках'],['Обязательность условий инвестирования'],['Проверять на уникальность застрахованного в групповом договоре'],['Разделять сумму с покрытия по рассрочкам'],
  ['Удалять групповые полисы после удаления индивидуальных',null,'Да','Вместе с индивидуальным полисом удалится связанный групповой.'],['Считать число полисов от числа групповых полисов'],['Полис по умолчанию оплачен',null,'Нет','Новый полис сразу получит отметку об оплате.'],['Допустимо создание нескольких экземпляров одного покрытия'],['Разрешено сохранять несколько программ в один групповой полис'],['Предоставление в банк']
  ],[
- ['Сдвиг даты релиза','number','','Количество дней относительно даты релиза'],['Отключить привязку к справочнику «Условия инвестирования»',['Нет','Да'],'Нет'],
+ ['Сдвиг даты релиза','number','','Количество дней относительно даты релиза'],['Отключить привязку к справочнику «Условия инвестирования»',null,'Нет'],
  ['Новая схема смены статусов у полиса','switch','Нет','Включите, чтобы указать дату перехода на новую схему.'],['Дата начала новой схемы смены статусов у полиса','date','','',2],
  ['Автоматизированный процесс «Не вступил в силу»','switch','Нет','Включите, чтобы задать дату запуска процесса.'],['Дата начала процесса «Не вступил в силу»','date','','',4]
  ]]
@@ -78,15 +78,31 @@ function fieldError(s,g,i){
  if(!v&&(g===0||fields[g][i][4]!=null))return ['Введите наименование','Укажите код','Введите версию','Выберите тип продукта','Выберите дату'][g===0?i:4]
  if(!g&&i===2&&Number(v)<=0)return 'Версия должна быть больше нуля'
 }
+const checkLabels={
+ 'Обязательность застрахованного':'Требовать указания застрахованного',
+ 'Обязательность сегмента':'Требовать указания сегмента',
+ 'Присутствует ДИД':'Предусмотреть ДИД',
+ 'Присутствуют экстрапремии':'Предусмотреть экстрапремии',
+ 'Выкупные суммы для продукта':'Предусмотреть выкупные суммы',
+ 'Меняется застрахованный в убытках':'Разрешить смену застрахованного при урегулировании убытков',
+ 'Обязательность условий инвестирования':'Требовать указания условий инвестирования',
+ 'Проверять на уникальность застрахованного в групповом договоре':'Проверять уникальность застрахованного в групповом договоре',
+ 'Разделять сумму с покрытия по рассрочкам':'Распределять сумму покрытия по платежам рассрочки',
+ 'Считать число полисов от числа групповых полисов':'Рассчитывать число полисов по количеству групповых полисов',
+ 'Полис по умолчанию оплачен':'Считать новый полис оплаченным',
+ 'Допустимо создание нескольких экземпляров одного покрытия':'Разрешить несколько экземпляров одного покрытия',
+ 'Разрешено сохранять несколько программ в один групповой полис':'Разрешить несколько программ в одном групповом полисе',
+ 'Предоставление в банк':'Предоставлять данные в банк'
+}
 function param(s,g,f,i){
  const [label,type,,hint,dep]=f,v=s.values[g][i],id=g+'-'+i
  const err=s.errors&&fieldError(s,g,i)
  const attrs=`data-field="${id}" aria-label="${label}" aria-invalid="${!!err}" ${!g||dep!=null?'required':''}`
- const control=!type?`<div class="binary">${['Нет','Да'].map((t,n)=>pick(`binary:${i}:${n}`,t,t===v)).join('')}</div>`:
- type==='switch'?btn('toggle:'+i,'<i></i>','switch',`role="switch" aria-label="${label}" aria-checked="${v==='Да'}"`):
+ if(!type)return `<label class="param check-option"><input type="checkbox" data-check="${id}" ${v==='Да'?'checked':''}><i aria-hidden="true">${glyph('check','white')}</i><span>${checkLabels[label]||label}${hint?`<small>${hint}</small>`:''}</span></label>`
+ const control=type==='switch'?btn('toggle:'+i,'<i></i>','switch',`role="switch" aria-label="${label}" aria-checked="${v==='Да'}"`):
  Array.isArray(type)?`<select ${attrs}>${['',...type].map(t=>`<option value="${t}" ${v===t?'selected':''}>${t||'Выберите значение'}</option>`).join('')}</select>`:
  `<input ${attrs} type="${type}" value="${esc(v)}" ${type==='number'?'step="any"':''} placeholder="Введите значение">`
- return `<div class="param ${!type||type==='switch'?'pair':''} ${(!g&&!i)||type==='switch'||dep!=null?'wide':''}"><div>${label}${!g||dep!=null?' *':''}${hint&&(!type||type==='switch')?`<small>${hint}</small>`:''}</div>${control}${err?`<small class="invalid">${err}</small>`:type&&hint&&type!=='switch'?`<small>${hint}</small>`:''}</div>`
+ return `<div class="param ${type==='switch'?'pair':''} ${(!g&&!i)||type==='switch'||dep!=null?'wide':''}"><div>${label}${!g||dep!=null?' *':''}${hint&&(type==='switch')?`<small>${hint}</small>`:''}</div>${control}${err?`<small class="invalid">${err}</small>`:type&&hint&&type!=='switch'?`<small>${hint}</small>`:''}</div>`
 }
 const displayValue=v=>esc(/^\d{4}-\d\d-\d\d$/.test(v)?v.split('-').reverse().join('.'):v||'не задано')
 function creation(s){
@@ -138,11 +154,12 @@ function screenMarkup(index,title,variant=''){
  if(index===3||variant)s.values[0]=['Защита семьи','SBI_FAMILY','1.0','НСЖ','2026-12-05']
  if(variant==='errors'){s.step=0;s.values[0][1]='';s.values[0][3]='';s.errors=true}
  if(variant==='dependent'){s.step=4;s.values[4][2]='Да';s.values[4][3]='2027-01-01'}
+ if(variant==='checks')s.step=3
  if(variant==='review')s.step=5
  return `<div class="mock" style="min-height:${Math.round(1440*h/w)}px" role="group" aria-label="Новый макет. ${esc(title)}">${demoBody(s)}</div>`
 }
 function demoAction(s,action){
- const [cmd,a,b]=action.split(':'),i=Number(a)
+ const [cmd,a]=action.split(':'),i=Number(a)
  if(s.modal&&!['cancel','confirm'].includes(cmd))return
  switch(cmd){
  case 'type':case 'status':s[cmd]=i;s.page=0;s.preview=false;break
@@ -164,7 +181,6 @@ function demoAction(s,action){
   if(cmd==='new')s.values=defaults()
   s.mode='form';s.step=i||0;s.errors=false;break
  case 'toggle':s.values[s.step][i]=s.values[s.step][i]==='Да'?'Нет':'Да';break
- case 'binary':s.values[s.step][i]=b==='1'?'Да':'Нет';break
  case 'more':s.expanded[i]=!s.expanded[i];break
  case 'back':s.step--;break
  case 'step':case 'edit':case 'continue':case 'review':{
@@ -201,6 +217,11 @@ if(typeof document!=='undefined'){
    demo.query=el.value;demo.page=0;demo.preview=false
    document.querySelectorAll('.mock .workspace').forEach(w=>w.innerHTML=productList(demo))
    document.querySelectorAll('[data-query]').forEach(input=>{if(input!==el)input.value=el.value})
+  }
+  if(el.dataset.check){
+   const [g,i]=el.dataset.check.split('-').map(Number)
+   demo.values[g][i]=el.checked?'Да':'Нет'
+   document.querySelectorAll(`[data-check="${el.dataset.check}"]`).forEach(input=>input.checked=el.checked)
   }
   if(el.dataset.field){
    const [g,i]=el.dataset.field.split('-').map(Number)

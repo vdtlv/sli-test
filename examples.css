@@ -65,7 +65,7 @@ dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
 .mock small{font:400 14px/20px Display,Arial;color:#596976}
 .mock b,.mock button{font-weight:600}
 .mock .line,.mock .pair{justify-content:space-between}
-.mock .cluster,.mock .pair,.mock .binary{display:flex;align-items:center;gap:12px}
+.mock .cluster,.mock .pair{display:flex;align-items:center;gap:12px}
 .mock .cta,.mock .outline{height:40px;padding:0 16px;white-space:nowrap;border-radius:10px}
 .mock .cta,.mock .switch[aria-checked=true]{color:white;background:#087966}
 .mock .outline{border:1px solid #cad4dc;background:white}
@@ -116,9 +116,13 @@ dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
 .mock .param [aria-invalid=true]{border-color:#b82438}
 .mock .invalid{color:#b82438}
 .mock .pair{padding-top:12px;border-top:1px solid #edf0f3}
-.mock .binary{gap:2px;background:#eff3f6;padding:3px;border-radius:10px}
-.mock .binary button{height:30px;width:46px;border-radius:7px}
-.mock .binary .chosen{background:white;color:#087966;box-shadow:0 1px 4px #10213124}
+.mock .check-option{position:relative;align-items:flex-start;align-self:center;gap:12px;cursor:pointer;padding:10px 0;margin:0}
+.mock .check-option input{position:absolute;opacity:0;margin:0;width:20px;height:20px}
+.mock .check-option i{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:5px;background:white;border:1px solid #899ba6}
+.mock .check-option:hover i{border-color:#087966}
+.mock .check-option input:checked+i{background:#087966;border-color:#087966}
+.mock .check-option input:not(:checked)+i svg{display:none}
+.mock .check-option input:focus-visible+i{outline:3px solid #087966;outline-offset:3px}
 .mock .switch{width:44px;height:24px;background:#8595a1;border-radius:20px;padding:3px;justify-content:flex-start}
 .mock .switch i{background:white;border-radius:50%;width:18px;height:18px}
 .mock .switch[aria-checked=true] i{margin-left:auto}
@@ -145,3 +149,4 @@ dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
 .mock .summary small b{color:#13181b}
 .mock .summary .more{color:#596976;font-size:13px;padding:5px}
 .mock .summary .line{margin-bottom:3px}
+.mock .check-option:has(+.check-option),.mock .check-option+.check-option{align-self:start}

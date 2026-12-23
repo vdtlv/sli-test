@@ -3,13 +3,13 @@ const choices=document.querySelector('#choices')
 const report=document.querySelector('#report')
 const submit=document.querySelector('button')
 const size=document.querySelector('select')
-const mapping=[0,1,2,3,4,2,3,3]
+const mapping=[0,1,2,3,4,2,3,3,3]
 titles.forEach((title,i)=>{
  choices.insertAdjacentHTML('beforeend','<label><input type="checkbox" checked>'+title+'<small></small></label>')
  const canvas=document.createElement('div')
  canvas.className='canvas'
  canvas.dataset.screen=mapping[i]+1
- canvas.dataset.variant=['errors','dependent','review'][i-5]||''
+ canvas.dataset.variant=['errors','dependent','review','checks'][i-5]||''
  source.append(canvas)
  mount(canvas,title)
 })
@@ -24,6 +24,7 @@ updateSizes()
 
 // Measure visible layers relative to their parent, keeping SVGs as vectors.
 function capture(el,parent){
+ if(el.matches('[data-check]'))return null
  const r=el.getBoundingClientRect()
  if(!r.width||!r.height)return null
  const style=getComputedStyle(el)

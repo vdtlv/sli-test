@@ -31,7 +31,7 @@ function showExamples(){
  $('#demoCounts').hidden=!after
  $('#demoCounts').textContent=scene<2?'Демо · Счётчики взяты из задания. Часть продуктов, кодов и история версий добавлены для примера.':scene===4?'Демо · История версий и последствия снятия с продажи требуют проверки с командой продукта.':'Демо · Обязательность полей, варианты значений и зависимости настроек требуют проверки с аналитиками.'
  $('#variants').hidden=!after||![2,3].includes(scene)
- $('#variants').innerHTML=[['','Исходное состояние'],['errors','Ошибки заполнения'],['dependent','Зависимые поля'],['review','Проверка данных']].map(([id,label])=>`<button data-variant="${id}" aria-pressed="${variant===id}">${label}</button>`).join('')
+ $('#variants').innerHTML=[['','Исходное состояние'],['errors','Ошибки заполнения'],['checks','Правила оформления'],['dependent','Зависимые поля'],['review','Проверка данных']].map(([id,label])=>`<button data-variant="${id}" aria-pressed="${variant===id}">${label}</button>`).join('')
  if(after&&variant)$('#screenTitle').textContent=$('#zoomTitle').textContent=$('#variants [aria-pressed=true]').textContent
  $('[data-step="-1"]').innerHTML=$('[data-step="1"]').innerHTML=icon('right')
  $('#expand').innerHTML=icon('arrow')
