@@ -1,3 +1,5 @@
+@font-face{font-family:FactorySans;src:url(fonts/SBSansDisplay-Regular.woff2) format("woff2");font-display:swap;font-weight:400}
+@font-face{font-family:FactorySans;src:url(fonts/SBSansDisplay-SemiBold.woff2) format("woff2");font-display:swap;font-weight:600}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{--brand:#109c84;--brand-hover:#12af95;--brand-pressed:#0f8a76;--action:#087966;--subtle:#e8eef2;--stroke:#95a4b0;--error:#b82438;--focus:#087966;--info:#166dc4;--warning:#fa5f05;--negative:#ff293e;--bg:#f7f9fb;--paper:white;--ink:#13181b;--muted:#596976;--line:#e1e6eb;--soft:#f2f5f8;--accent:#087966;--mint:#def7f0;--rail:254px;font:14px/20px FactorySans,Arial,system-ui,sans-serif;margin:0;background:var(--bg);color:var(--ink)}

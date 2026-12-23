@@ -1,7 +1,7 @@
 const fs=require('fs'), read=f=>fs.readFileSync(f,'utf8')
 const {screenMarkup:markup,screenSizes:sizes}=require('./screens/shared.js')
 const embed=file=>fs.readFileSync(file).toString('base64')
-const css=['local-fonts.css','style.css','examples.css','screens/screen.css'].map(read).join('\n')
+const css=['style.css','examples.css','screens/screen.css'].map(read).join('\n')
  .replace(/^.*layers\.svg.*$/gm,'')
  .replace(/([\d.]+)cqw/g,(_,v)=>Number((v*14.4).toFixed(2))+'px')
  .replace(/url\((fonts\/[^)]+)\)/g,(_,p)=>'url(data:font/woff2;base64,'+embed(p)+')')

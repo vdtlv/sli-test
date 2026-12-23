@@ -1,2 +1,4 @@
-fonts/
+fonts/*
+!fonts/SBSansDisplay-Regular.woff2
+!fonts/SBSansDisplay-SemiBold.woff2
 .DS_Store

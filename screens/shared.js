@@ -1,12 +1,4 @@
 const logoSource=typeof document==='undefined'?'logo.svg':new URL('../logo.svg',document.currentScript.src).href
-// SB Sans files are only available in the local workspace and offline exports.
-if(typeof document!=='undefined' && document.currentScript?.src &&
-   (location.protocol==='file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname))){
- const fonts=document.createElement('link')
- fonts.rel='stylesheet'
- fonts.href=new URL('../local-fonts.css',document.currentScript.src).href
- document.head.append(fonts)
-}
 function glyph(name,color='#56646d'){
  const d={
   add:'M12 4v16M4 12h16',right:'M9 6l6 6-6 6',down:'M6 9l6 6 6-6',
