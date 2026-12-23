@@ -94,17 +94,31 @@ const checkLabels={
  'Разрешено сохранять несколько программ в один групповой полис':'Разрешить несколько программ в одном групповом полисе',
  'Предоставление в банк':'Предоставлять данные в банк'
 }
+function selectWrap(control){
+ return `<span class="select-wrap">${control}${glyph('down','currentColor')}</span>`
+}
 function param(s,g,f,i){
  const [label,type,,hint,dep]=f,v=s.values[g][i],id=g+'-'+i
  const err=s.errors&&fieldError(s,g,i)
  const attrs=`data-field="${id}" aria-label="${label}" aria-invalid="${!!err}" ${!g||dep!=null?'required':''}`
  if(!type)return `<label class="param check-option"><input type="checkbox" data-check="${id}" ${v==='Да'?'checked':''}><i aria-hidden="true">${glyph('check','white')}</i><span>${checkLabels[label]||label}${hint?`<small>${hint}</small>`:''}</span></label>`
  const control=type==='switch'?btn('toggle:'+i,'<i></i>','switch',`role="switch" aria-label="${label}" aria-checked="${v==='Да'}"`):
- Array.isArray(type)?`<select ${attrs}>${['',...type].map(t=>`<option value="${t}" ${v===t?'selected':''}>${t||'Выберите значение'}</option>`).join('')}</select>`:
+ Array.isArray(type)?selectWrap(`<select ${attrs}>${['',...type].map(t=>`<option value="${t}" ${v===t?'selected':''}>${t||'Выберите значение'}</option>`).join('')}</select>`):
  `<input ${attrs} type="${type}" value="${esc(v)}" ${type==='number'?'step="any"':''} placeholder="Введите значение">`
  return `<div class="param ${type==='switch'?'pair':''} ${(!g&&!i)||type==='switch'||dep!=null?'wide':''}"><div>${label}${!g||dep!=null?' *':''}${hint&&(type==='switch')?`<small>${hint}</small>`:''}</div>${control}${err?`<small class="invalid">${err}</small>`:type&&hint&&type!=='switch'?`<small>${hint}</small>`:''}</div>`
 }
 const displayValue=v=>esc(/^\d{4}-\d\d-\d\d$/.test(v)?v.split('-').reverse().join('.'):v||'не задано')
+function formSection(s,g){
+ const controls=[],checks=[],dependent=[]
+ fields[g].forEach((f,i)=>{
+  if(!visibleField(s,g,f))return
+  const group=!f[1]?checks:f[1]==='switch'||f[4]!=null?dependent:controls
+  group.push(param(s,g,f,i))
+ })
+ const heading=['','Условия полиса','Расчёт и выплаты'][g]
+ const options=checks.length?`<div class="option-group wide">${heading?`<h4>${heading}</h4>`:''}<div class="option-grid">${checks.join('')}</div></div>`:''
+ return `<div class="params">${controls.join('')}${options}${dependent.join('')}</div>`
+}
 function creation(s){
  const g=s.step
  const steps=groups.map((t,i)=>pick('step:'+i,`<em>${i+1}</em>${t}`,i===g)).join('')
@@ -117,7 +131,7 @@ function creation(s){
  }).join('')
  return line(`<strong>${s.editing?'Редактирование продукта':s.version?'Создание версии':'Создание продукта'}</strong>`,`<small>Шаг ${g+1} из 6</small>`)+`<div class="split formwrap"><div class="sheet rail"><h4>Разделы формы</h4>${steps}</div>
  <div class="sheet grow editor">${line(`<h3>${groups[g]}</h3>`,`<small>${g===5?'Проверьте значения перед сохранением':!g?'* Обязательные поля':g===4?'* Обязательно при включении':'Дополнительные параметры'}</small>`)}
- ${g===5?review:`<div class="params">${fields[g].map((f,i)=>visibleField(s,g,f)?param(s,g,f,i):'').join('')}</div>`}
+ ${g===5?review:formSection(s,g)}
  <div class="foot">${line(btn(g?'back':'list',g?'Назад':'Отмена','outline'),`<div class="cluster">${g<4?btn('review','Перейти к проверке','linker'):''}${btn('continue',g===5?s.editing?'Сохранить изменения':s.version?'Создать версию':'Создать продукт':g===4?'Проверить данные':'Далее '+glyph('next','white'),'cta')}</div>`)}</div></div></div>`
 }
 
@@ -228,7 +242,7 @@ if(typeof document!=='undefined'){
    demo.values[g][i]=el.value
    document.querySelectorAll(`[data-field="${el.dataset.field}"]`).forEach(input=>{
     if(input!==el)input.value=el.value
-    if(!fieldError(demo,g,i)){input.setAttribute('aria-invalid','false');input.parentElement.querySelector('.invalid')?.remove()}
+    if(!fieldError(demo,g,i)){input.setAttribute('aria-invalid','false');input.closest('.param').querySelector('.invalid')?.remove()}
    })
   }
  })

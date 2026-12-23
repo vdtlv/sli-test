@@ -116,7 +116,7 @@ dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
 .mock .param [aria-invalid=true]{border-color:#b82438}
 .mock .invalid{color:#b82438}
 .mock .pair{padding-top:12px;border-top:1px solid #edf0f3}
-.mock .check-option{position:relative;align-items:flex-start;align-self:center;gap:12px;cursor:pointer;padding:10px 0;margin:0}
+.mock .check-option{position:relative;align-items:flex-start;align-self:stretch;gap:12px;cursor:pointer;padding:14px 0;margin:0}
 .mock .check-option input{position:absolute;opacity:0;margin:0;width:20px;height:20px}
 .mock .check-option i{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:5px;background:white;border:1px solid #899ba6}
 .mock .check-option:hover i{border-color:#087966}
@@ -149,4 +149,15 @@ dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
 .mock .summary small b{color:#13181b}
 .mock .summary .more{color:#596976;font-size:13px;padding:5px}
 .mock .summary .line{margin-bottom:3px}
-.mock .check-option:has(+.check-option),.mock .check-option+.check-option{align-self:start}
+.mock .option-group h4{font-size:15px;margin:0 0 4px}
+.mock .option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.mock .option-grid .check-option:nth-child(n+3){border-top:1px solid #edf0f3}
+.mock .option-grid .check-option:only-child{grid-column:1/-1;padding:0}
+.mock .option-group:only-child .check-option{min-height:70px}
+.mock .option-group:only-child .check-option:nth-child(-n+2){padding-top:0;min-height:56px}
+.mock .params>.param:has(+.option-group):first-child{grid-column:1/-1}
+.select-wrap{display:block;position:relative;width:100%;color:var(--muted)}
+.mock .select-wrap{margin-top:7px}
+.mock .param .select-wrap select,.field .select-wrap select{display:block;appearance:none;-webkit-appearance:none;margin:0;padding-right:44px;cursor:pointer}
+.select-wrap>.glyph{position:absolute;pointer-events:none;width:20px;height:20px;right:12px;top:calc(50% - 10px)}
+.field .select-wrap select:disabled{cursor:default}

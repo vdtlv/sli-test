@@ -22,7 +22,7 @@ function library(paths,icon){
  paths.tooltip=paths.info
  const field=(title,control,hint='')=>`<label class="field">${title}${control}${hint?'<small>'+hint+'</small>':''}</label>`
  const titleField=field('Название продукта *','<input required placeholder="Введите название">')
- const productType=field('Тип продукта','<select><option>ДСЖ</option><option>НСЖ</option><option>ИСЖ</option></select>')
+ const productType=field('Тип продукта',selectWrap('<select><option>ДСЖ</option><option>НСЖ</option><option>ИСЖ</option></select>'))
  const dateField=field('Дата начала действия','<input type="date" value="2026-12-01">')
  const tip=`<button class="hint" aria-label="О коде продукта" aria-expanded="false">${icon('info')}</button><span class="popover" role="tooltip">Уникальный код помогает отличить продукты с похожими названиями.</span>`
  const code=field('Код продукта','<input value="ДСЖ-016" readonly>','Код доступен только для чтения')
@@ -49,7 +49,7 @@ function library(paths,icon){
   fields:['Поля ввода','Высота поля 40 px. Название остаётся над значением, подсказка объясняет формат ввода.',titleField,
    field('Срок, месяцев','<input type="number" min="1" value="12">')+field('Ставка, %','<input type="number" min="0" max="100" placeholder="От 0 до 100">')+field('Страховая сумма, ₽','<input type="number" min="0" step="0.01" value="100000">')+field('Описание','<textarea placeholder="Условия страхования"></textarea>')+code+field('Версия','<input disabled value="1.0">')+field('Код программы','<input aria-invalid="true" pattern="[A-Z]{3}" maxlength="3" value="A1">','Укажите три заглавные латинские буквы')+field('Тариф','<input disabled placeholder="Загружаем тарифы…">')],
   select:['Выпадающие списки','Для короткого списка используйте выбор из вариантов. В длинном справочнике добавьте поиск.',productType,
-   field('Валюта','<input list="currencies" placeholder="Начните вводить название"><datalist id="currencies"><option>Российский рубль</option><option>Китайский юань</option><option>Казахстанский тенге</option></datalist>')+field('Программа','<select disabled><option>Сначала выберите продукт</option></select>')],
+   field('Валюта','<input list="currencies" placeholder="Начните вводить название"><datalist id="currencies"><option>Российский рубль</option><option>Китайский юань</option><option>Казахстанский тенге</option></datalist>')+field('Программа',selectWrap('<select disabled><option>Сначала выберите продукт</option></select>'))],
   date:['Выбор даты','Календарь использует системный формат даты. Условие выбора указывайте под полем.',dateField,field('Дата окончания','<input type="date" min="2026-12-01">','Не раньше 1 декабря 2026 года')],
   choice:['Чекбоксы','Разрешают несколько независимых условий. Необязательные услуги по умолчанию выключены.','<label><input type="checkbox" checked>Групповой полис</label><label><input type="checkbox">Рассрочка</label>',disabled+'<label><input type="checkbox" disabled checked>Выбрано</label>'],
   radio:['Радиокнопки','Используйте для взаимоисключающих вариантов. Для сложного выбора добавляйте описание на карточку.', '<fieldset><legend>Период оплаты</legend><label><input type="radio" name="period" checked>Единовременно</label><label><input type="radio" name="period">Ежемесячно</label></fieldset>',

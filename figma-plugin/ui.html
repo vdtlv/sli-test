@@ -212,7 +212,7 @@ dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
 .mock .param [aria-invalid=true]{border-color:#b82438}
 .mock .invalid{color:#b82438}
 .mock .pair{padding-top:12px;border-top:1px solid #edf0f3}
-.mock .check-option{position:relative;align-items:flex-start;align-self:center;gap:12px;cursor:pointer;padding:10px 0;margin:0}
+.mock .check-option{position:relative;align-items:flex-start;align-self:stretch;gap:12px;cursor:pointer;padding:14px 0;margin:0}
 .mock .check-option input{position:absolute;opacity:0;margin:0;width:20px;height:20px}
 .mock .check-option i{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:5px;background:white;border:1px solid #899ba6}
 .mock .check-option:hover i{border-color:#087966}
@@ -245,7 +245,18 @@ dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
 .mock .summary small b{color:#13181b}
 .mock .summary .more{color:#596976;font-size:13px;padding:5px}
 .mock .summary .line{margin-bottom:3px}
-.mock .check-option:has(+.check-option),.mock .check-option+.check-option{align-self:start}
+.mock .option-group h4{font-size:15px;margin:0 0 4px}
+.mock .option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.mock .option-grid .check-option:nth-child(n+3){border-top:1px solid #edf0f3}
+.mock .option-grid .check-option:only-child{grid-column:1/-1;padding:0}
+.mock .option-group:only-child .check-option{min-height:70px}
+.mock .option-group:only-child .check-option:nth-child(-n+2){padding-top:0;min-height:56px}
+.mock .params>.param:has(+.option-group):first-child{grid-column:1/-1}
+.select-wrap{display:block;position:relative;width:100%;color:var(--muted)}
+.mock .select-wrap{margin-top:7px}
+.mock .param .select-wrap select,.field .select-wrap select{display:block;appearance:none;-webkit-appearance:none;margin:0;padding-right:44px;cursor:pointer}
+.select-wrap>.glyph{position:absolute;pointer-events:none;width:20px;height:20px;right:12px;top:calc(50% - 10px)}
+.field .select-wrap select:disabled{cursor:default}
 
 body{background:#f7f9fb}
 .canvas{width:1440px}
@@ -357,17 +368,31 @@ const checkLabels={
  'Разрешено сохранять несколько программ в один групповой полис':'Разрешить несколько программ в одном групповом полисе',
  'Предоставление в банк':'Предоставлять данные в банк'
 }
+function selectWrap(control){
+ return `<span class="select-wrap">${control}${glyph('down','currentColor')}</span>`
+}
 function param(s,g,f,i){
  const [label,type,,hint,dep]=f,v=s.values[g][i],id=g+'-'+i
  const err=s.errors&&fieldError(s,g,i)
  const attrs=`data-field="${id}" aria-label="${label}" aria-invalid="${!!err}" ${!g||dep!=null?'required':''}`
  if(!type)return `<label class="param check-option"><input type="checkbox" data-check="${id}" ${v==='Да'?'checked':''}><i aria-hidden="true">${glyph('check','white')}</i><span>${checkLabels[label]||label}${hint?`<small>${hint}</small>`:''}</span></label>`
  const control=type==='switch'?btn('toggle:'+i,'<i></i>','switch',`role="switch" aria-label="${label}" aria-checked="${v==='Да'}"`):
- Array.isArray(type)?`<select ${attrs}>${['',...type].map(t=>`<option value="${t}" ${v===t?'selected':''}>${t||'Выберите значение'}</option>`).join('')}</select>`:
+ Array.isArray(type)?selectWrap(`<select ${attrs}>${['',...type].map(t=>`<option value="${t}" ${v===t?'selected':''}>${t||'Выберите значение'}</option>`).join('')}</select>`):
  `<input ${attrs} type="${type}" value="${esc(v)}" ${type==='number'?'step="any"':''} placeholder="Введите значение">`
  return `<div class="param ${type==='switch'?'pair':''} ${(!g&&!i)||type==='switch'||dep!=null?'wide':''}"><div>${label}${!g||dep!=null?' *':''}${hint&&(type==='switch')?`<small>${hint}</small>`:''}</div>${control}${err?`<small class="invalid">${err}</small>`:type&&hint&&type!=='switch'?`<small>${hint}</small>`:''}</div>`
 }
 const displayValue=v=>esc(/^\d{4}-\d\d-\d\d$/.test(v)?v.split('-').reverse().join('.'):v||'не задано')
+function formSection(s,g){
+ const controls=[],checks=[],dependent=[]
+ fields[g].forEach((f,i)=>{
+  if(!visibleField(s,g,f))return
+  const group=!f[1]?checks:f[1]==='switch'||f[4]!=null?dependent:controls
+  group.push(param(s,g,f,i))
+ })
+ const heading=['','Условия полиса','Расчёт и выплаты'][g]
+ const options=checks.length?`<div class="option-group wide">${heading?`<h4>${heading}</h4>`:''}<div class="option-grid">${checks.join('')}</div></div>`:''
+ return `<div class="params">${controls.join('')}${options}${dependent.join('')}</div>`
+}
 function creation(s){
  const g=s.step
  const steps=groups.map((t,i)=>pick('step:'+i,`<em>${i+1}</em>${t}`,i===g)).join('')
@@ -380,7 +405,7 @@ function creation(s){
  }).join('')
  return line(`<strong>${s.editing?'Редактирование продукта':s.version?'Создание версии':'Создание продукта'}</strong>`,`<small>Шаг ${g+1} из 6</small>`)+`<div class="split formwrap"><div class="sheet rail"><h4>Разделы формы</h4>${steps}</div>
  <div class="sheet grow editor">${line(`<h3>${groups[g]}</h3>`,`<small>${g===5?'Проверьте значения перед сохранением':!g?'* Обязательные поля':g===4?'* Обязательно при включении':'Дополнительные параметры'}</small>`)}
- ${g===5?review:`<div class="params">${fields[g].map((f,i)=>visibleField(s,g,f)?param(s,g,f,i):'').join('')}</div>`}
+ ${g===5?review:formSection(s,g)}
  <div class="foot">${line(btn(g?'back':'list',g?'Назад':'Отмена','outline'),`<div class="cluster">${g<4?btn('review','Перейти к проверке','linker'):''}${btn('continue',g===5?s.editing?'Сохранить изменения':s.version?'Создать версию':'Создать продукт':g===4?'Проверить данные':'Далее '+glyph('next','white'),'cta')}</div>`)}</div></div></div>`
 }
 
@@ -491,7 +516,7 @@ if(typeof document!=='undefined'){
    demo.values[g][i]=el.value
    document.querySelectorAll(`[data-field="${el.dataset.field}"]`).forEach(input=>{
     if(input!==el)input.value=el.value
-    if(!fieldError(demo,g,i)){input.setAttribute('aria-invalid','false');input.parentElement.querySelector('.invalid')?.remove()}
+    if(!fieldError(demo,g,i)){input.setAttribute('aria-invalid','false');input.closest('.param').querySelector('.invalid')?.remove()}
    })
   }
  })
