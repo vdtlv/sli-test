@@ -7,9 +7,9 @@ function paint(value){
 async function fonts(){
  const available=(await figma.listAvailableFontsAsync()).map(f=>f.fontName)
  const result={}
- for(const weight of [400,500,600]){
-  const family=weight===600?'SB Sans Display':'SB Sans Text'
-  const style={400:'Regular',500:'Medium',600:'SemiBold'}[weight]
+ for(const weight of [400,600]){
+  const family='SB Sans Display'
+  const style={400:'Regular',600:'SemiBold'}[weight]
   const match=name=>available.find(f=>f.family===name && f.style.replace(/ /g,'').toLowerCase()===style.toLowerCase())
   const font=match(family)||match('Inter')||
    {family:'Inter',style:weight===600?'Semi Bold':style}

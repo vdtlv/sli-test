@@ -27,7 +27,7 @@ function capture(el,parent){
  const style=getComputedStyle(el)
  const out={name:el.className||el.tagName,x:r.left-parent.left,y:r.top-parent.top,w:r.width,h:r.height}
  if(el.tagName==='svg'){
-  out.name='Поиск'
+  out.name='Иконка'
   out.svg=el.outerHTML
   return out
  }

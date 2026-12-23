@@ -5,6 +5,7 @@
 <title>Дизайн-система · Фабрика продуктов</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="examples.css">
+<link rel="stylesheet" href="library.css">
 <aside>
 <a class="brand" href="#overview"><img class="sber-logo" src="logo.svg" alt="СберСтрахование жизни"></a>
 <label class="search"><i data-i="search"></i><input type="search" aria-label="Поиск по библиотеке" placeholder="Поиск"><kbd>/</kbd></label>
@@ -14,7 +15,7 @@
 <main>
 <header><button id="menu" aria-label="Меню" data-i="menu"></button><a href="#overview">Библиотека</a><i data-i="right"></i><span id="crumb">Обзор</span><button id="theme" aria-label="Сменить тему"></button></header>
 <div class="page">
-<section class="hero"><div class="version">UI KIT <span>v1.0</span></div><h1>Дизайн-система</h1><p>Компоненты и стили для сервиса<br>«Фабрика продуктов»</p></section>
+<section class="hero"><div class="version">UI KIT <span>v1.1</span></div><h1>Дизайн-система</h1><p>Компоненты и стили для сервиса<br>«Фабрика продуктов»</p></section>
 <div class="heading"><h2></h2><div class="seg"><button data-i="grid" aria-label="Сетка" title="Сетка"></button><button data-i="list" aria-label="Список" title="Список"></button></div></div>
 <div id="catalog"></div>
 <section id="examples" hidden>
@@ -34,12 +35,18 @@
 <small id="demoCounts" hidden>Демо-данные · Счётчики относятся ко всему каталогу, в таблице показаны шесть строк.</small>
 <p id="note" aria-live="polite"></p>
 <dl id="research" hidden></dl>
-<dialog aria-label="Увеличенный макет"><div class="toolbar"><b id="zoomTitle"></b><div class="comparison"></div><button id="closeZoom" aria-label="Закрыть">×</button></div><div class="stage"></div></dialog>
+<dialog aria-label="Увеличенный макет"><div class="toolbar"><b id="zoomTitle"></b><div class="comparison"></div><button id="closeZoom" aria-label="Закрыть" data-i="close"></button></div><div class="stage"></div></dialog>
 </section>
 </div>
 </main>
 <div id="toast" role="status"></div>
 <script src="screens/shared.js"></script>
 <script src="examples.js"></script>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+<form method="dialog">
+<h2 id="confirmTitle"></h2><p>Несохранённые изменения будут потеряны. Это демонстрация, данные останутся на месте.</p>
+<div class="demo-line"><button value="cancel" class="secondary" autofocus>Отмена</button><button value="ok" id="confirmAction" class="danger"></button></div>
+</form></dialog>
+<script src="library.js"></script>
 <script src="app.js"></script>
 </html>

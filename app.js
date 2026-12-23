@@ -18,36 +18,24 @@ const paths = {
 }
 const $ = selector => document.querySelector(selector)
 const icon = key => '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[key]+'"/></svg>'
-document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i))
-const colors = ['#109C84','#087966','#13181B','#F2F5F8','#166DC4','#B82438']
+
 const items = {
- buttons:['Кнопки','Основная кнопка запускает главное действие. Для остальных используйте вторичную или текстовую.',`
- <button class="primary" data-msg="Продукт создан">${icon('plus')}Создать</button>
- <button class="secondary" data-msg="Черновик сохранён">Сохранить</button>
- <button class="link" data-msg="Создание отменено">Отмена</button>`,
- '<button class="primary" disabled>Создать</button><button class="secondary" disabled>Сохранить</button>'],
- fields:['Поля ввода','Подпись остаётся видимой после ввода. Ошибка объясняет, как исправить значение.',`
- <label class="field">Название продукта<input placeholder="Введите название"></label>`,
- '<label class="field">Код продукта<input pattern="[A-Z]{3}" placeholder="ABC" maxlength="3"><small>Введите три заглавные латинские буквы</small></label><label class="field">Версия<input value="1.0" disabled></label>'],
- choice:['Элементы выбора','Чекбоксы допускают несколько ответов, радиокнопки задают один вариант.',`
- <label><input type="checkbox" checked>Обязательное</label>
- <label><input type="radio" name="kind" checked>Да</label><label><input type="radio" name="kind">Нет</label>
- <label><input role="switch" type="checkbox" checked aria-label="Автосохранение"></label>`,
- '<label><input type="checkbox" disabled>Недоступно</label><label><input role="switch" type="checkbox">Автосохранение</label>'],
+ ...library(paths,icon),
  badges:['Статусы','Название статуса дублирует значение цвета.',`
  <span class="badge blue">В работе</span><span class="badge green">В продаже</span><span class="badge service">Снят с продажи · на сопровождении</span><span class="badge gray">Снят с продажи · обслуживание завершено</span>`],
  tabs:['Вкладки','Переключайте разделы одной карточки без перехода на новую страницу.',`
  <div class="switcher">${['Продукт','Версии','Программы'].map((s,i)=>'<button aria-pressed="'+(i===0)+'">'+s+'</button>').join('')}</div><small id="panel">Защита семьи</small>`],
  alerts:['Уведомления','Короткое сообщение подтверждает результат действия.',`<div class="notice green">${icon('check')}Изменения сохранены</div>`,`<div class="notice blue">${icon('info')}Осталось заполнить два поля</div>`],
- colors:['Палитра','Нажмите на цвет, чтобы скопировать значение HEX.',colors.map(c=>'<button class="swatch" style="--sw:'+c+'" data-color="'+c+'" title="'+c+'" aria-label="'+c+'"></button>').join('')],
- type:['Типографика','SB Sans Display для заголовков, SB Sans Text для текста и подписей. При отсутствии шрифта используется Arial.','<strong>Аа Бб Вв</strong> <span>Фабрика продуктов</span>','<h2>Заголовок · 24/32</h2><span>Текст · 14/20</span><small>Подпись · 12/16</small>'],
- sizes:['Отступы','Базовый шаг сетки — 4 пикселя.',[4,8,12,16,24,32,48].map(n=>'<div class="size"><b style="width:'+n+'px"></b>'+n+'</div>').join('')]
 }
+document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i))
 paths.examples='M3 5h18v14H3zM12 5v14M6 9h3m6 0h3'
-const keys=Object.keys(items)
+const foundations=['brand','colors','type','columns','sizes','radius','depth','icons']
+const components=['buttons','fields','select','date','choice','radio','switches','badges','tooltip','tabs','alerts']
+const patterns=['group','section','steps','validation','actions','modal']
+const keys=[...components,...patterns,...foundations]
 const link=(id,title,key=id)=>'<a href="#'+id+'">'+icon(key)+title+'</a>'
 const group=(name,ids)=>'<small>'+name+'</small>'+ids.map(id=>link(id,items[id][0])).join('')
-$('nav').innerHTML=link('overview','Обзор','grid')+link('examples','Примеры')+group('Основы',keys.slice(6))+group('Компоненты',keys.slice(0,6))
+$('nav').innerHTML=link('overview','Обзор','grid')+link('examples','Примеры')+group('Основы',foundations)+group('Компоненты',components)+group('Паттерны',patterns)
 const search=$('.search input')
 function render(){
  const id=location.hash.slice(1)
@@ -57,6 +45,7 @@ function render(){
  $('#examples').hidden=!examples
  $('#catalog').hidden=$('.heading').hidden=examples
  if(examples)showExamples()
+ $('.heading').classList.toggle('single',detail)
  const title=examples?'Примеры':query?'Результаты поиска':detail?items[id][0]:'Обзор'
  $('#crumb').textContent=title
  $('h2').textContent=detail||query?title:'Компоненты'
@@ -67,7 +56,7 @@ function render(){
  $('#catalog').classList.toggle('detail',detail)
  $('#catalog').innerHTML=matches.map(k=>{
  const [name,desc,example,more]=items[k]
- return (!query&&!detail&&k==='colors'?'<h2>Основы</h2>':'')+'<article class="'+k+'">'+(detail?'<p>'+desc+'</p>':'<a href="#'+k+'">'+name+icon('arrow')+'</a>')+'<div class="sample">'+example+'</div>'+(detail&&more?'<div class="sample">'+more+'</div>':'')+'</article>'
+ return (!query&&!detail&&k==='brand'?'<h2>Основы</h2>':!query&&!detail&&k==='group'?'<h2>Паттерны</h2>':'')+'<article class="'+k+'">'+(detail?'<p>'+desc+'</p>':'<a href="#'+k+'">'+name+icon('arrow')+'</a>')+'<div class="sample">'+example+'</div>'+(detail&&more?'<div class="sample">'+more+'</div>':'')+'</article>'
  }).join('')||'<p>Ничего не найдено. Попробуйте «Кнопки» или «Статусы».</p>'
 }
 function reset(){search.value='';document.body.classList.remove('open');render();window.scrollTo(0,0)}
@@ -75,9 +64,12 @@ window.onhashchange=reset
 search.oninput=()=>{render();window.scrollTo(0,0)}
 search.onkeydown=e=>{if(e.key==='Enter'){document.body.classList.remove('open');search.blur()}}
 document.onkeydown=e=>{
- if($('dialog').open)return
- if(e.key==='Escape') reset()
- if(e.key==='/' && e.target.tagName!=='INPUT'){e.preventDefault();document.body.classList.add('open');search.focus()}
+ if($('dialog[open]'))return
+ if(e.key==='Escape'){
+  if($('.hint[aria-expanded=true]'))$('.hint').setAttribute('aria-expanded','false')
+  else if(search.value||document.body.classList.contains('open'))reset()
+ }
+ if(e.key==='/' && !e.target.matches('input,textarea,select')){e.preventDefault();document.body.classList.add('open');search.focus()}
 }
 let timer
 function notify(msg){
@@ -90,7 +82,28 @@ document.onclick=async e=>{
  if(a && a.hash===location.hash)reset()
  if(e.target.closest('#menu,#shade'))document.body.classList.toggle('open')
  const b=e.target.closest('button')
+ if(!b?.closest('.hint'))$('.hint')?.setAttribute('aria-expanded','false')
  if(!b)return
+ if(b.matches('.hint'))b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')
+ if(b.hasAttribute('data-load')){
+  b.disabled=true
+  b.innerHTML='<i class="loader"></i>Сохраняем'
+  setTimeout(()=>{b.textContent='Сохранить';b.disabled=false;if(b.isConnected)notify('Демо · Изменения сохранены')},950)
+ }
+ if(b.hasAttribute('data-confirm')){
+  const remove=b.matches('.danger')
+  $('#confirmTitle').textContent=remove?'Удалить черновик?':'Выйти без сохранения?'
+  $('#confirmAction').textContent=remove?'Удалить':'Выйти'
+  $('#confirm').showModal()
+ }
+ if(b.closest('.stepbar')){
+  const bar=b.parentElement
+  const idx=[...bar.children].indexOf(b)
+  for(const tab of bar.children)tab.setAttribute('aria-pressed',tab===b)
+  ;[...bar.parentElement.children].slice(1).forEach((el,i)=>el.hidden=i!==idx)
+  const root=bar.parentElement
+  root.querySelector('output').textContent=(root.querySelector('input').value.trim()||'Название не указано')+' · '+root.querySelector('select').value
+ }
  if(b.dataset.msg)notify('Демо · '+b.dataset.msg)
  if(b.dataset.color){
  try{await navigator.clipboard.writeText(b.dataset.color);notify('Скопировано '+b.dataset.color)}
@@ -112,6 +125,29 @@ function theme(dark){
  document.body.classList.toggle('dark',dark)
  $('#theme').innerHTML=icon(dark?'sun':'moon')
 }
+$('#confirm').onclose=e=>{if(e.target.returnValue==='ok')notify('Демо · Действие подтверждено')}
+document.addEventListener('change',e=>{
+ if(e.target.matches('[data-reveal]'))e.target.parentElement.nextElementSibling.hidden=!e.target.checked
+})
+document.addEventListener('submit',e=>{
+ if(!e.target.matches('.validate'))return
+ e.preventDefault()
+ const input=e.target.querySelector('input')
+ const valid=input.checkValidity()
+ input.setAttribute('aria-invalid',!valid)
+ $('#feedback').textContent=valid?'Ставка указана верно':'Укажите ставку от 0 до 100 %'
+ if(!valid)input.focus()
+})
 theme(false)
 layout('grid')
 render()
+document.addEventListener('input',e=>{
+ const control=e.target
+ if(control.matches('.field input[pattern]')){
+  control.setAttribute('aria-invalid',!control.checkValidity())
+ }
+ if(control.closest('.validate')){
+  control.removeAttribute('aria-invalid')
+  $('#feedback').textContent='Допустимые значения от 0 до 100 %'
+ }
+})
