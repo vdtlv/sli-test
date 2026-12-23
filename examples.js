@@ -29,7 +29,7 @@ function showExamples(){
  page.hidden=!after
  page.href='screens/'+(scene+1)+'.html'
  page.innerHTML='Открыть макет · 1440 × '+Math.round(1440*h/w)+' '+icon('arrow')
- const view=after?screenMarkup(scene,title):`<img src="examples/${scene+1}.png" alt="Исходный экран. ${label}">`
+ const view=after?screenMarkup(scene,title):`<img src="examples/${scene+1}.png?v=3x" alt="Исходный экран. ${label}">`
  document.querySelectorAll('.stage').forEach(el=>el.innerHTML=view)
 }
 document.addEventListener('click',e=>{
