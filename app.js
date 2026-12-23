@@ -35,7 +35,7 @@ const items = {
  <label><input role="switch" type="checkbox" checked aria-label="Автосохранение"></label>`,
  '<label><input type="checkbox" disabled>Недоступно</label><label><input role="switch" type="checkbox">Автосохранение</label>'],
  badges:['Статусы','Название статуса дублирует значение цвета.',`
- <span class="badge blue">В работе</span><span class="badge green">В продаже</span><div class="status-pair"><span class="badge service">Снят с продажи</span><small>На сопровождении</small></div><div class="status-pair"><span class="badge gray">Снят с продажи</span><small>Обслуживание завершено</small></div>`],
+ <span class="badge blue">В работе</span><span class="badge green">В продаже</span><span class="badge service">Снят с продажи · на сопровождении</span><span class="badge gray">Снят с продажи · обслуживание завершено</span>`],
  tabs:['Вкладки','Переключайте разделы одной карточки без перехода на новую страницу.',`
  <div class="switcher">${['Продукт','Версии','Программы'].map((s,i)=>'<button aria-pressed="'+(i===0)+'">'+s+'</button>').join('')}</div><small id="panel">Защита семьи</small>`],
  alerts:['Уведомления','Короткое сообщение подтверждает результат действия.',`<div class="notice green">${icon('check')}Изменения сохранены</div>`,`<div class="notice blue">${icon('info')}Осталось заполнить два поля</div>`],

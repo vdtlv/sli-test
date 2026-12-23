@@ -107,6 +107,3 @@ dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
 .retired[open] summary,.retired summary:hover{background:#e1e7ec}
 .retired>div{position:absolute;z-index:1;top:110%;left:0;background:white;padding:.65cqw;border-radius:1cqw;box-shadow:0 .4cqw 2cqw #13181b24;width:25cqw}
 .retired b{justify-content:space-between}
-.retired-row{display:flex;flex-direction:column;align-items:flex-start;gap:.15cqw;padding:.25cqw 0}
-.retired-row .badge{padding-block:.15cqw}
-.retired-row small{margin-left:.85cqw;line-height:1.1;color:#56646d;font-size:1.15cqw}

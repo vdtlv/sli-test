@@ -29,8 +29,7 @@ function productList(selected){
  const rows=products.map((name,i)=>{
   const state=selected?1:[1,0,2,1,3,1][i]
   const [label,,color]=states[state]
-  const status=state<2?pill(label,color):
-   `<div class="retired-row">${pill('Снят с продажи',color)}<small>${label}</small></div>`
+  const status=pill(state<2?label:'Снят с продажи · '+label.toLowerCase(),color)
   return `<tr class="${selected&&!i?'picked':''}"><td><b>${name}</b></td><td>${['ДСЖ','НСЖ','ИСЖ'][i%3]}-0${16+i}</td><td>${i%3+1}.0</td><td>${status}</td><td>›</td></tr>`
  }).join('')
  return `<div class="line"><strong>Продукты</strong>${cta('＋ Создать продукт')}</div>

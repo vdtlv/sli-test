@@ -90,4 +90,3 @@ input[role=switch]:checked:before{transform:translateX(18px)}
 .rows:not(.detail) article{padding:14px 20px}
 .rows:not(.detail) .sample{min-height:0;justify-content:flex-start;padding:12px 0 0}
 @media(max-width:370px){.hero{background-image:linear-gradient(106deg,#e1f8f2,#c7f6eb)}}
-.status-pair{display:grid;justify-items:center;gap:4px}
