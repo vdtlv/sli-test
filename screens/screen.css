@@ -15,11 +15,9 @@ body{background:#f7f9fb}
 .canvas .mock th{font:600 12px/16px Display,Arial}
 .canvas .rule{padding:1.45cqw 0}
 .canvas .actions{margin-top:2cqw}
-.canvas .badge:before,.canvas .toggle:after,.canvas summary:after{display:none}
+.canvas .badge:before,.canvas .toggle:after{display:none}
 .canvas .dot{width:.65cqw;height:.65cqw;background:currentColor;border-radius:50%}
 .canvas .knob{display:block;width:1.25cqw;height:1.25cqw;background:white;border-radius:50%;margin-left:auto}
 .canvas .off .knob{margin:0}
 .canvas .progress{background:#edf0f3}
 .canvas .progress i{display:block;height:100%;width:25%;background:#109c84;border-radius:inherit}
-.canvas summary .glyph{font-style:normal}
-.canvas details[open] i{transform:rotate(180deg)}

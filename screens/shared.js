@@ -12,7 +12,7 @@ const demoName='Конструктор ДСЖ № 16'
 const pill=(text,kind='blue')=>'<span class="badge '+kind+'">'+text+'</span>'
 const cta=text=>'<span class="cta">'+text+'</span>'
 
-function productList(selected){
+function productList(selected,active=selected?2:0){
  const states=[
   ['В работе',1,'blue'],
   ['В продаже',99,'green'],
@@ -20,24 +20,24 @@ function productList(selected){
   ['Обслуживание завершено',72,'gray']
  ]
  const totals=[['Все',states.reduce((sum,state)=>sum+state[1],0)],...states]
- const labels=totals.map(([name,count],i)=>`<b class="${i===(selected?2:0)?'active':''}">${name}<span>${count}</span></b>`)
- const filters=labels.slice(0,3).join('')+`
-  <details class="retired">
-   <summary>Сняты с продажи <span>${states[2][1]+states[3][1]}</span></summary>
-   <div>${labels.slice(3).join('')}</div>
-  </details>`
+ const filters=totals.map(([name,count],i)=>{
+  const label=i<3?name:'Сняты с продажи · '+name.toLowerCase()
+  return `<button type="button" data-status="${i}" aria-pressed="${i===active}" class="${i===active?'active':''}">${label}<span>${count}</span></button>`
+ }).join('')
+ const preview=selected && active===2
  const products=[demoName,'Защита семьи','Активный капитал','Семейный резерв','Будущее детей','Фонд здоровья']
  const rows=products.map((name,i)=>{
-  const state=selected?1:[1,0,2,1,3,1][i]
+  const state=active===2?1:[1,0,2,1,3,1][i]
+  if(active && state!==active-1)return ''
   const [label,,color]=states[state]
   const status=pill(state<2?label:'Снят с продажи · '+label.toLowerCase(),color)
-  return `<tr class="${selected&&!i?'picked':''}"><td><b>${name}</b></td><td>${['ДСЖ','НСЖ','ИСЖ'][i%3]}-0${16+i}</td><td>${i%3+1}.0</td><td>${status}</td><td>${glyph('right')}</td></tr>`
+  return `<tr class="${preview&&!i?'picked':''}"><td><b>${name}</b></td><td>${['ДСЖ','НСЖ','ИСЖ'][i%3]}-0${16+i}</td><td>${i%3+1}.0</td><td>${status}</td><td>${glyph('right')}</td></tr>`
  }).join('')
  return `<div class="line"><strong>Продукты</strong>${cta(glyph('add','white')+' Создать продукт')}</div>
- <div class="filters">${filters}<span class="type-filter">Все типы ${glyph('down')}</span></div>
+ <div class="filters" data-preview="${selected}">${filters}<span class="type-filter">Все типы ${glyph('down')}</span></div>
  <div class="split"><div class="sheet grow">
  <table><thead><tr><th>Название ${glyph('sort')}</th><th>Код</th><th>Версия</th><th>Статус</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
- ${selected?`<div class="sheet preview">${pill('В продаже','green')}<h3>${demoName}</h3>Код продукта<b>ДСЖ-016</b>Версия<b>1.0</b>Дата начала продаж<b>01.12.2026</b>${cta('Открыть карточку' + glyph('next','white'))}</div>`:''}</div>`
+ ${preview?`<div class="sheet preview">${pill('В продаже','green')}<h3>${demoName}</h3>Код продукта<b>ДСЖ-016</b>Версия<b>1.0</b>Дата начала продаж<b>01.12.2026</b>${cta('Открыть карточку' + glyph('next','white'))}</div>`:''}</div>`
 }
 function creation(rules){
  const steps=['Основная информация','Условия действия','Правила и ограничения','Проверка']
@@ -67,3 +67,13 @@ function screenMarkup(scene,title){
 }
 
 if(typeof module!=='undefined' && module.exports)module.exports={screenMarkup,screenSizes,glyph}
+
+if(typeof document!=='undefined')document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-status]')
+ if(!button)return
+ const active=Number(button.dataset.status)
+ const selected=button.closest('.filters').dataset.preview==='true'
+ const workspace=button.closest('.workspace')
+ workspace.innerHTML=productList(selected,active)
+ workspace.querySelector('[data-status="'+active+'"]').focus({preventScroll:true})
+})

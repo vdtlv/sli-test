@@ -6,7 +6,6 @@ function mount(canvas,title){
  for(const [selector,child] of [['.badge','dot'],['.toggle','knob'],['.progress','fill']]){
   canvas.querySelectorAll(selector).forEach(el=>el.insertAdjacentHTML('afterbegin','<i class="'+child+'"></i>'))
  }
- canvas.querySelector('summary')?.insertAdjacentHTML('beforeend',glyph('down'))
 }
 const surface=document.querySelector('.canvas')
 if(surface){

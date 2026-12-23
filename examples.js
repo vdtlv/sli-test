@@ -33,9 +33,8 @@ function showExamples(){
  document.querySelectorAll('.stage').forEach(el=>el.innerHTML=view)
 }
 document.addEventListener('click',e=>{
- document.querySelectorAll('.retired[open]').forEach(el=>{if(!el.contains(e.target))el.open=false})
  const button=e.target.closest('#examples button')
- if(!button)return
+ if(!button||button.hasAttribute('data-status'))return
  const {mode,step,scene:index}=button.dataset
  if(button.id==='expand')return $('dialog').showModal()
  if(button.id==='closeZoom')return $('dialog').close()

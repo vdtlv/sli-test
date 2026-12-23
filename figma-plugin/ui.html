@@ -129,7 +129,7 @@ dialog::backdrop{background:#001b23aa}
 .mock strong{font:600 1.94444cqw/2.5cqw Display,Arial;letter-spacing:-.05cqw;margin-right:auto}
 .mock .cta,.mock .box,.mock .success{display:inline-block;border-radius:.69444cqw;padding:.69444cqw 1.11111cqw;background:#087966;color:white;font-weight:600}
 .mock .filters{gap:2cqw;margin:1.25cqw 0}
-.mock .filters b{padding:.65cqw 1.2cqw;border-radius:.8cqw}
+.mock .filters button{padding:.65cqw 1.2cqw;border-radius:.8cqw}
 .mock .active,.mock .success,.mock .picked{background:#def7f0;color:#076654}
 .mock .split{align-items:stretch;gap:1.66667cqw;margin-top:2.22222cqw}
 .mock .filters+.split{margin-top:0}
@@ -184,8 +184,8 @@ dialog .stage:has(.mock){width:850px}
 .mock .sheet{min-width:0}
 dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
 .service{background:#fff1d6;color:#86500b}
-.mock .filters{justify-content:flex-start;gap:1.4cqw;margin:1.4cqw 0}
-.mock .filters b,.retired summary{display:flex;align-items:center;gap:.7cqw;padding:.5cqw .8cqw;font-size:.97222cqw;line-height:1.25}
+.mock .filters{justify-content:flex-start;gap:.65cqw;margin:1.4cqw 0}
+.mock .filters button{font-weight:600;white-space:nowrap;box-shadow:none;display:flex;align-items:center;gap:.7cqw;padding:.5cqw .8cqw;font-size:.97222cqw;line-height:1.25}
 .mock .filters span{padding:.2cqw .6cqw;border-radius:2cqw;background:#e1e7ec;color:#445260;font-size:.83333cqw;font-variant-numeric:tabular-nums}
 .mock .filters .active span{background:#087966;color:white}
 #demoCounts{display:block;margin-top:10px}
@@ -195,14 +195,6 @@ dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
 #research dt{font-weight:600;color:var(--accent)}
 #research dd{margin:0;max-width:80ch}
 @media(max-width:760px){#research div{grid-template-columns:1fr;gap:5px}}
-.retired{position:relative}
-.retired summary{cursor:pointer;font-weight:600;list-style:none;border-radius:.8cqw}
-.retired summary::-webkit-details-marker{display:none}
-.retired summary:after{content:'';width:.55cqw;height:.55cqw;border:solid currentColor;border-width:0 .14cqw .14cqw 0;transform:translateY(-20%) rotate(45deg)}
-.retired[open] summary:after{transform:rotate(225deg)}
-.retired[open] summary,.retired summary:hover{background:#e1e7ec}
-.retired>div{position:absolute;z-index:1;top:110%;left:0;background:white;padding:.65cqw;border-radius:1cqw;box-shadow:0 .4cqw 2cqw #13181b24;width:25cqw}
-.retired b{justify-content:space-between}
 #openScreen{color:var(--accent);font-size:13px;font-weight:600;padding:6px}
 #openScreen:hover{text-decoration:underline}
 
@@ -231,6 +223,7 @@ dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
 .mock .toggle.off{background:#95a4b0}
 .mock .steps .active em,.mock .cta{background:var(--action)}
 .mock .badge{line-height:1.11111cqw}
+.mock .filters button:not(.active):hover{background:#e8eef2}
 
 body{background:#f7f9fb}
 .canvas{container-type:inline-size;width:1440px}
@@ -249,18 +242,16 @@ body{background:#f7f9fb}
 .canvas .mock th{font:600 12px/16px Display,Arial}
 .canvas .rule{padding:1.45cqw 0}
 .canvas .actions{margin-top:2cqw}
-.canvas .badge:before,.canvas .toggle:after,.canvas summary:after{display:none}
+.canvas .badge:before,.canvas .toggle:after{display:none}
 .canvas .dot{width:.65cqw;height:.65cqw;background:currentColor;border-radius:50%}
 .canvas .knob{display:block;width:1.25cqw;height:1.25cqw;background:white;border-radius:50%;margin-left:auto}
 .canvas .off .knob{margin:0}
 .canvas .progress{background:#edf0f3}
 .canvas .progress i{display:block;height:100%;width:25%;background:#109c84;border-radius:inherit}
-.canvas summary .glyph{font-style:normal}
-.canvas details[open] i{transform:rotate(180deg)}
 
 body{padding:20px;background:white;color:#13181b;overflow:hidden}
-label{margin:10px 0}input{accent-color:#087966}select,button{width:100%;padding:10px;font:inherit;border-radius:9px}
-button{background:#087966;color:white;margin-top:15px}
+label{margin:10px 0}input{accent-color:#087966}select,body>button{width:100%;padding:10px;font:inherit;border-radius:9px}
+body>button{background:#087966;color:white;margin-top:15px}
 #source{position:absolute;left:-5000px;top:0}
 #report{font-size:12px;color:#56646d;margin:8px 0}
 </style>
@@ -283,7 +274,7 @@ const demoName='Конструктор ДСЖ № 16'
 const pill=(text,kind='blue')=>'<span class="badge '+kind+'">'+text+'</span>'
 const cta=text=>'<span class="cta">'+text+'</span>'
 
-function productList(selected){
+function productList(selected,active=selected?2:0){
  const states=[
   ['В работе',1,'blue'],
   ['В продаже',99,'green'],
@@ -291,24 +282,24 @@ function productList(selected){
   ['Обслуживание завершено',72,'gray']
  ]
  const totals=[['Все',states.reduce((sum,state)=>sum+state[1],0)],...states]
- const labels=totals.map(([name,count],i)=>`<b class="${i===(selected?2:0)?'active':''}">${name}<span>${count}</span></b>`)
- const filters=labels.slice(0,3).join('')+`
-  <details class="retired">
-   <summary>Сняты с продажи <span>${states[2][1]+states[3][1]}</span></summary>
-   <div>${labels.slice(3).join('')}</div>
-  </details>`
+ const filters=totals.map(([name,count],i)=>{
+  const label=i<3?name:'Сняты с продажи · '+name.toLowerCase()
+  return `<button type="button" data-status="${i}" aria-pressed="${i===active}" class="${i===active?'active':''}">${label}<span>${count}</span></button>`
+ }).join('')
+ const preview=selected && active===2
  const products=[demoName,'Защита семьи','Активный капитал','Семейный резерв','Будущее детей','Фонд здоровья']
  const rows=products.map((name,i)=>{
-  const state=selected?1:[1,0,2,1,3,1][i]
+  const state=active===2?1:[1,0,2,1,3,1][i]
+  if(active && state!==active-1)return ''
   const [label,,color]=states[state]
   const status=pill(state<2?label:'Снят с продажи · '+label.toLowerCase(),color)
-  return `<tr class="${selected&&!i?'picked':''}"><td><b>${name}</b></td><td>${['ДСЖ','НСЖ','ИСЖ'][i%3]}-0${16+i}</td><td>${i%3+1}.0</td><td>${status}</td><td>${glyph('right')}</td></tr>`
+  return `<tr class="${preview&&!i?'picked':''}"><td><b>${name}</b></td><td>${['ДСЖ','НСЖ','ИСЖ'][i%3]}-0${16+i}</td><td>${i%3+1}.0</td><td>${status}</td><td>${glyph('right')}</td></tr>`
  }).join('')
  return `<div class="line"><strong>Продукты</strong>${cta(glyph('add','white')+' Создать продукт')}</div>
- <div class="filters">${filters}<span class="type-filter">Все типы ${glyph('down')}</span></div>
+ <div class="filters" data-preview="${selected}">${filters}<span class="type-filter">Все типы ${glyph('down')}</span></div>
  <div class="split"><div class="sheet grow">
  <table><thead><tr><th>Название ${glyph('sort')}</th><th>Код</th><th>Версия</th><th>Статус</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
- ${selected?`<div class="sheet preview">${pill('В продаже','green')}<h3>${demoName}</h3>Код продукта<b>ДСЖ-016</b>Версия<b>1.0</b>Дата начала продаж<b>01.12.2026</b>${cta('Открыть карточку' + glyph('next','white'))}</div>`:''}</div>`
+ ${preview?`<div class="sheet preview">${pill('В продаже','green')}<h3>${demoName}</h3>Код продукта<b>ДСЖ-016</b>Версия<b>1.0</b>Дата начала продаж<b>01.12.2026</b>${cta('Открыть карточку' + glyph('next','white'))}</div>`:''}</div>`
 }
 function creation(rules){
  const steps=['Основная информация','Условия действия','Правила и ограничения','Проверка']
@@ -339,6 +330,16 @@ function screenMarkup(scene,title){
 
 if(typeof module!=='undefined' && module.exports)module.exports={screenMarkup,screenSizes,glyph}
 
+if(typeof document!=='undefined')document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-status]')
+ if(!button)return
+ const active=Number(button.dataset.status)
+ const selected=button.closest('.filters').dataset.preview==='true'
+ const workspace=button.closest('.workspace')
+ workspace.innerHTML=productList(selected,active)
+ workspace.querySelector('[data-status="'+active+'"]').focus({preventScroll:true})
+})
+
 function mount(canvas,title){
  const index=Number(canvas.dataset.screen)-1
  const [width,height]=screenSizes[index]
@@ -347,7 +348,6 @@ function mount(canvas,title){
  for(const [selector,child] of [['.badge','dot'],['.toggle','knob'],['.progress','fill']]){
   canvas.querySelectorAll(selector).forEach(el=>el.insertAdjacentHTML('afterbegin','<i class="'+child+'"></i>'))
  }
- canvas.querySelector('summary')?.insertAdjacentHTML('beforeend',glyph('down'))
 }
 const surface=document.querySelector('.canvas')
 if(surface){

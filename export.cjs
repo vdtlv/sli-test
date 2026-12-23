@@ -15,7 +15,6 @@ const content=markup(i,title)
  .replace(/(<span class="badge [^"]+">)/g,'$1<i class="dot"></i>')
  .replace(/(<div class="toggle[^"]*">)/g,'$1<i class="knob"></i>')
  .replace('<div class="progress">','<div class="progress"><i></i>')
- .replace('</summary>',glyph('down')+'</summary>')
 const html='<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><title>'+title+'</title><style>'+css+'\nbody{width:1440px;height:'+height+'px}.canvas .mock{height:'+height+'px}</style></head><body><div class="canvas">'+content+'</div></body></html>'
 if(/<script|<link|url\((?!data:)/.test(html)||!content.includes('workspace'))throw Error(slug)
 fs.writeFileSync('../HTML/0'+(i+1)+'-'+slug+'.html',html)
