@@ -1,4 +1,4 @@
-figma.showUI(__html__,{width:395,height:335})
+figma.showUI(__html__,{width:395,height:450})
 function paint(value){
  if(!value||value==='rgba(0, 0, 0, 0)')return []
  const parts=value.match(/[\d.]+/g).map(Number)

@@ -117,53 +117,7 @@ dialog{width:min(96vw,155vh);max-width:96vw;padding:0;overflow:auto}
 dialog::backdrop{background:#001b23aa}
 #closeZoom{font-size:24px}
 .stage{container-type:inline-size;border-top:1px solid var(--line);background:var(--soft);overflow:auto}
-.stage img{display:block;width:100%;height:55cqw;object-fit:contain}
-.mock{background:#f7f9fb;color:#13181b;font:0.97222cqw/1.42857 Display,Arial;min-height:55cqw}
-.mock b,.mock th{font-weight:600}
-.mock .bar{height:6cqw;background:white;padding:0 3.5cqw;font:600 1.7cqw Display,Arial;gap:1cqw}
-.mock svg{width:3cqw}
-.mock .bar span{font:600 1.35cqw Display,Arial;margin:0 auto 0 3cqw;color:#087966}
-.mock em{display:grid;place-items:center;width:3cqw;height:3cqw;background:#def7f0;color:#087966;border-radius:50%;font:600 1.2cqw Display,Arial}
-.workspace{padding:2.22222cqw 2.22222cqw 0}
-.mock .line{justify-content:space-between;gap:1cqw}
-.mock strong{font:600 1.94444cqw/2.5cqw Display,Arial;letter-spacing:-.05cqw;margin-right:auto}
-.mock .cta,.mock .box,.mock .success{display:inline-block;border-radius:.69444cqw;padding:.69444cqw 1.11111cqw;background:#087966;color:white;font-weight:600}
-.mock .filters{gap:2cqw;margin:1.25cqw 0}
-.mock .filters button{padding:.65cqw 1.2cqw;border-radius:.8cqw}
-.mock .active,.mock .success,.mock .picked{background:#def7f0;color:#076654}
-.mock .split{align-items:stretch;gap:1.66667cqw;margin-top:2.22222cqw}
-.mock .filters+.split{margin-top:0}
-.sheet{background:white;border-radius:1.11111cqw;padding:1.66667cqw}
-.mock .grow{flex:1}
-.mock .box{background:white;color:#364752;border:1px solid #ccd6dc;font-weight:400;padding:0 .83333cqw;line-height:calc(2.77778cqw - 2px);height:2.77778cqw}
-.mock table{width:100%;border-collapse:collapse;margin-top:1cqw;text-align:left;font-size:.97222cqw}
-.mock th,.mock td{height:3.65cqw;padding:0 1cqw;border-bottom:1px solid #edf0f3}
-.mock th{color:#5f6e79;font-size:.83333cqw}
-.mock .badge{display:inline-flex;font-size:.83333cqw;padding:.4cqw .85cqw;gap:.55cqw}
-.mock .badge:before{width:.65cqw;height:.65cqw}
-.mock .preview{width:25cqw;font-size:.83333cqw}
-.mock .preview b,.mock .tasks b{display:block;margin-bottom:1.4cqw;font-size:1.11111cqw}
-.mock h3{font:600 1.38889cqw/1.94444cqw Display,Arial;margin:0 0 1.7cqw}
-.preview h3{margin-top:1cqw}
-.mock .saved,.actions b{color:#087966}
-.mock .steps{width:22cqw}
-.mock .steps div{padding:1.15cqw;gap:1cqw;border-radius:1cqw;margin-bottom:.6cqw}
-.mock .steps em{background:white}
-.mock .steps .active em,.toggle{background:#087966;color:white}
-.mock .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.66667cqw}
-.formgrid div:first-child{grid-column:1/-1}
-.formgrid .box{display:block;margin-top:.55556cqw}
-.mock .actions{margin-top:2.4cqw;border-top:1px solid #edf0f3;padding-top:1.6cqw}
-.mock .rule{padding:1.65cqw 0;border-top:1px solid #edf0f3}
-.rule small{display:block;color:#5c6873;font-size:.97222cqw;margin-top:.35cqw}
-.toggle{width:2.91667cqw;padding:.20833cqw;border-radius:2cqw}
-.toggle:after{content:'';display:block;background:white;width:1.25cqw;height:1.25cqw;border-radius:50%;margin-left:auto}
-.toggle.off{background:#95a4b0}
-.toggle.off:after{margin:0}
-.mock .success{margin-top:1.6cqw;width:100%}
-.mock .progress{height:.6cqw;background:linear-gradient(to right,#109c84 25%,#edf0f3 25%);border-radius:1cqw}
-.mock .tasks{line-height:2;margin:1.4cqw 0}
-.mock .tasks b{margin:0}
+.stage > img{display:block;width:100%;height:55cqw;object-fit:contain}
 @media(max-width:760px){
 .ex-head h1{font-size:24px}
 .comparison button{padding:6px 12px}
@@ -171,23 +125,14 @@ dialog::backdrop{background:#001b23aa}
 #screens button{font-size:13px;padding:7px 9px}
 .toolbar{flex-wrap:wrap;padding:10px}
 .toolbar b{font-size:14px}
-dialog .mock{min-width:850px;font-size:11.73px}
 dialog .stage:has(.mock){width:850px}
 }
 @media(max-width:540px){
 #screenTitle,#zoomTitle{order:-1;width:100%;margin:0 0 4px}
 #expand,#closeZoom{margin-left:auto}
 }
-.mock .badge,.mock .line,.mock .bar,.mock .split,.mock .filters,.mock .steps div{flex-wrap:nowrap}
-.mock .bar svg{height:3cqw}
-.mock .badge{white-space:nowrap}
 .mock .sheet{min-width:0}
 dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
-.service{background:#fff1d6;color:#86500b}
-.mock .filters{justify-content:flex-start;gap:.65cqw;margin:1.4cqw 0}
-.mock .filters button{font-weight:600;white-space:nowrap;box-shadow:none;display:flex;align-items:center;gap:.7cqw;padding:.5cqw .8cqw;font-size:.97222cqw;line-height:1.25}
-.mock .filters span{padding:.2cqw .6cqw;border-radius:2cqw;background:#e1e7ec;color:#445260;font-size:.83333cqw;font-variant-numeric:tabular-nums}
-.mock .filters .active span{background:#087966;color:white}
 #demoCounts{display:block;margin-top:10px}
 #research{margin:20px 0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 22px}
 #research div{display:grid;grid-template-columns:155px 1fr;gap:12px;padding:18px 0;line-height:1.55}
@@ -197,9 +142,6 @@ dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
 @media(max-width:760px){#research div{grid-template-columns:1fr;gap:5px}}
 #openScreen{color:var(--accent);font-size:13px;font-weight:600;padding:6px}
 #openScreen:hover{text-decoration:underline}
-
-.mock .bar .sber-logo{width:19.2361cqw;height:auto}
-
 .mock .bar{height:3.65cqw;padding:0 1.9cqw;gap:.75cqw}
 .mock .bar .sber-logo{width:9.65cqw;height:auto;margin-right:auto}
 .bar-search,.profile,.bar-back{display:flex;align-items:center;justify-content:space-between;border-radius:.55cqw;background:#f2f5f8;color:#56646d;font:400 1cqw Display,Arial;height:2.05cqw;padding:0 .65cqw}
@@ -208,49 +150,103 @@ dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
 .profile{gap:.6cqw;padding-left:.24cqw}
 .profile b{display:grid;place-items:center;background:white;color:#13181b;border-radius:.38cqw;width:1.65cqw;height:1.65cqw;font-size:.85cqw}
 .bar-back{color:white;background:#087966}
-.mock .filters .type-filter{background:white;border:1px solid #ccd6dc;border-radius:.7cqw;padding:.65cqw 1cqw;margin-left:auto}
-.mock .filters+.split table{margin-top:0}
-.mock .filters+.split td{height:4.55cqw}
-
-.mock .glyph{display:inline-block;width:1.11111cqw;height:1.11111cqw;vertical-align:middle}
-.mock .formgrid>div{font-weight:600}
-.mock .box .glyph{float:right;margin-top:.69cqw}
-.mock .cta,.mock .saved{display:inline-flex;align-items:center;gap:.55556cqw}
-.mock .cta{line-height:1.38889cqw}
-.mock .steps em{width:2.22222cqw;height:2.22222cqw;font-size:.97222cqw}
-.mock .steps div{padding:.83333cqw}
-.mock .toggle{background:var(--action)}
-.mock .toggle.off{background:#95a4b0}
-.mock .steps .active em,.mock .cta{background:var(--action)}
-.mock .badge{line-height:1.11111cqw}
-.mock .filters button:not(.active):hover{background:#e8eef2}
+.stage .mock{zoom:var(--scale,1)}
+.mock{position:relative;container-type:inline-size;color-scheme:light;width:1440px;background:#f7f9fb;color:#13181b;font:400 14px/20px Display,Arial;--muted:#56646d;--line:#e1e6eb;--focus:#087966}
+.mock .bar{background:white}
+.bar-search input{background:none;border:none;width:90%}
+.mock .workspace{padding:28px 32px}
+.mock strong{font:600 28px/36px Display,Arial;letter-spacing:-.6px;overflow-wrap:anywhere}
+.mock h3{margin:0;font:600 20px/28px Display,Arial}
+.mock h4{font:600 16px/22px Display,Arial;margin:0 0 16px}
+.mock small{font:400 14px/20px Display,Arial;color:#596976}
+.mock b,.mock button{font-weight:600}
+.mock .line,.mock .pair{justify-content:space-between}
+.mock .cluster,.mock .pair,.mock .binary{display:flex;align-items:center;gap:12px}
+.mock .cta,.mock .outline{height:40px;padding:0 16px;white-space:nowrap;border-radius:10px}
+.mock .cta,.mock .switch[aria-checked=true]{color:white;background:#087966}
+.mock .outline{border:1px solid #cad4dc;background:white}
+.mock .risky{color:#af2136;border-color:#ecc0c6}
+.mock .red{background:#b82438}
+.mock .linker{color:#087966;padding:6px}
+.mock button:hover:not(:disabled){filter:brightness(.94);box-shadow:0 0 0 2px #08796630}
+.mock .filters{gap:8px;margin:20px 0}
+.mock .filters button,.mock .kinds button,.mock .versions button,.mock .rail button{padding:9px 14px;min-height:42px}
+.mock .filters span{font-size:13px;line-height:22px;border-radius:14px;background:#e7ecf0;padding:0 9px}
+.mock .chosen{color:#076654;background:#def7f0}
+.mock .chosen span:not(.badge),.mock .chosen em{background:#087966;color:white}
+.mock .split{align-items:flex-start;gap:20px}
+.mock .sheet{background:white;border-radius:16px;padding:24px;overflow-wrap:anywhere}
+.mock .kinds{width:166px;padding:20px 12px}
+.mock .kinds h4,.mock .rail h4{padding-left:14px}
+.mock .kinds button,.mock .rail button{justify-content:flex-start;width:100%;margin-top:4px}
+.mock .grow{flex:1}
+.mock table{width:100%;border-collapse:collapse;text-align:left;margin-bottom:16px}
+.mock th,.mock td{height:52px;padding:0 10px;border-bottom:1px solid #edf0f3}
+.mock td:first-child button{text-align:left}
+.mock th{height:36px;color:#596976;font-size:13px}
+.mock tbody tr{cursor:pointer}
+.mock tbody tr:hover{background:#eff9f6}
+.mock .badge{display:inline-flex;white-space:nowrap;padding:5px 10px;font:600 12px/16px Display,Arial}
+.mock .badge:before{display:none}
+.mock .badge i{background:currentColor;width:7px;height:7px;border-radius:50%}
+.service{background:#fff1d6;color:#86500b}
+.mock .peek{width:400px}
+.mock .peek h3{margin:14px 0}
+.mock .peek h4{margin:20px 0 10px}
+.mock .peek .line{min-height:34px}
+.mock .cross{font-size:23px;width:30px}
+.mock .versions button{justify-content:space-between;width:100%;padding:10px 8px;margin-bottom:5px}
+.mock .peek .versions button{align-items:flex-start;flex-direction:column;gap:4px;padding:6px 12px}
+.mock .peek .cta{width:100%;margin-top:12px}
+.mock .formwrap{margin-top:24px}
+.mock .rail{width:330px;padding:24px 14px}
+.mock .rail button{height:56px;gap:14px}
+.mock em{display:grid;place-items:center;font-style:normal;width:32px;height:32px;background:#f1f4f7;border-radius:50%}
+.mock .editor{padding:28px 32px;min-height:580px;display:flex;flex-direction:column}
+.mock .params,.mock .overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+.mock .params{margin:24px 0}
+.mock .wide{grid-column:1/-1}
+.mock .param{font-weight:600}
+.mock .param small{display:block;margin-top:4px}
+.mock .param input,.mock .param select{font:400 14px Display,Arial;background:white;border:1px solid #bcc9d1;border-radius:10px;width:100%;height:42px;padding:0 12px;margin-top:7px;color:#13181b}
+.mock .param [aria-invalid=true]{border-color:#b82438}
+.mock .invalid{color:#b82438}
+.mock .pair{padding-top:12px;border-top:1px solid #edf0f3}
+.mock .binary{gap:2px;background:#eff3f6;padding:3px;border-radius:10px}
+.mock .binary button{height:30px;width:46px;border-radius:7px}
+.mock .binary .chosen{background:white;color:#087966;box-shadow:0 1px 4px #10213124}
+.mock .switch{width:44px;height:24px;background:#8595a1;border-radius:20px;padding:3px;justify-content:flex-start}
+.mock .switch i{background:white;border-radius:50%;width:18px;height:18px}
+.mock .switch[aria-checked=true] i{margin-left:auto}
+.mock .foot{margin-top:auto;padding-top:18px;border-top:1px solid #e1e6eb}
+.mock .summary{padding:5px 0}
+.mock .summary small{font-size:13px;line-height:17px;display:block}
+.mock .meta{margin-top:8px;color:#596976;font-size:16px}
+.mock .overview{gap:20px}
+.mock .overview .line{min-height:33px}
+.mock .overview .line:first-child{margin-bottom:12px}
+.mock .veil{position:absolute;inset:0;display:grid;place-items:center;background:#001b2366}
+.mock .veil .sheet{width:460px;padding:32px}
+.mock .veil h3,.mock .workspace>.sheet h3{margin-bottom:20px}
+.mock .veil .line{margin-top:28px}
+#variants{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+#variants button{padding:6px 12px;color:var(--muted);border:1px solid var(--line)}
+#variants [aria-pressed=true]{color:var(--accent);background:var(--mint)}
+.mock td{height:47px}
+.mock .peek{padding:20px}
+.mock .peek .line{min-height:31px}
+.mock .summary{border-top:1px solid #edf0f3;padding:9px 0 13px}
+.mock .editor>.line{margin-bottom:10px}
+.mock .summary small{font:400 14px/20px Display,Arial}
+.mock .summary small b{color:#13181b}
+.mock .summary .more{color:#596976;font-size:13px;padding:5px}
+.mock .summary .line{margin-bottom:3px}
 
 body{background:#f7f9fb}
-.canvas{container-type:inline-size;width:1440px}
-.canvas .mock{height:var(--height);min-height:0}
-
-.canvas .workspace{padding:32px}
-.canvas .sheet{padding:24px;border-radius:16px}
-.canvas .mock{font:400 14px/20px Display,Arial}
-.canvas .mock strong{font:600 28px/36px Display,Arial}
-.canvas .mock h3{font:600 20px/28px Display,Arial;margin-bottom:24px}
-.canvas .mock .cta{height:40px;padding:0 16px;font:600 14px/20px Display,Arial;border-radius:10px}
-.canvas .mock .box{height:40px;line-height:38px;border-radius:10px}
-.canvas .mock .badge{font:600 12px/16px Display,Arial}
-.canvas .mock .rule small{font:400 14px/20px Display,Arial}
-.canvas .mock table{font:400 14px/20px Display,Arial}
-.canvas .mock th{font:600 12px/16px Display,Arial}
-.canvas .rule{padding:1.45cqw 0}
-.canvas .actions{margin-top:2cqw}
-.canvas .badge:before,.canvas .toggle:after{display:none}
-.canvas .dot{width:.65cqw;height:.65cqw;background:currentColor;border-radius:50%}
-.canvas .knob{display:block;width:1.25cqw;height:1.25cqw;background:white;border-radius:50%;margin-left:auto}
-.canvas .off .knob{margin:0}
-.canvas .progress{background:#edf0f3}
-.canvas .progress i{display:block;height:100%;width:25%;background:#109c84;border-radius:inherit}
+.canvas{width:1440px}
 
 body{padding:20px;background:white;color:#13181b;overflow:hidden}
-label{margin:10px 0}input{accent-color:#087966}select,body>button{width:100%;padding:10px;font:inherit;border-radius:9px}
+label{margin:10px 0}input{accent-color:#087966}body>select,body>button{width:100%;padding:10px;font:inherit;border-radius:9px}
 body>button{background:#087966;color:white;margin-top:15px}
 #source{position:absolute;left:-5000px;top:0}
 #report{font-size:12px;color:#56646d;margin:8px 0}
@@ -259,7 +255,7 @@ body>button{background:#087966;color:white;margin-top:15px}
 <select aria-label="Размер"><option value="original">Как в тестовом</option><option value="large">Ширина 1440 px</option></select>
 <button>Добавить фреймы</button><p id="report"></p><div id="source"></div>
 <script>
-const titles=["Каталог продуктов","Выбор продукта","Основная информация","Правила и ограничения","Карточка продукта"]
+const titles=["Каталог продуктов","Выбор продукта","Основная информация","Дополнительные настройки","Карточка продукта","Ошибки заполнения","Зависимые поля","Проверка данных"]
 const logoSource=typeof document==='undefined'?'logo.svg':"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNzciIGhlaWdodD0iMzgiIGZpbGw9Im5vbmUiPjxwYXRoIGZpbGw9IiMyMTlGMzgiIGQ9Im02OC4wNDMgNy4wNjMgMy4xNy0yLjM1Nkg2MC42MDV2MTQuMTZoMTAuNjA4di0yLjM2SDYzLjYzdi0zLjYyNWg2LjQ2NnYtMi4zNTdINjMuNjNWNy4wNjN6TTUyLjA1NSAxNi41MDdINDguOVYxMi41OGgzLjE1NWMxLjkyMyAwIDIuODE4LjY1NyAyLjgxOCAxLjk2MnMtLjk0IDEuOTYxLTIuODE4IDEuOTYxbS41MjktNi4yNzZoLTMuNjg4VjcuMDYzaDUuODgybDMuMTctMi4zNTZoLTEyLjA4djE0LjE2aDYuMzIxYzMuNTQ3IDAgNS41NzktMS42MiA1LjU3OS00LjQ1cy0xLjg0Mi00LjE5LTUuMTg4LTQuMTlNNzkuNzMyIDEyLjUwMmgtMi42ODRWNy4wN2gyLjY4NGMxLjk0IDAgMy4wMDguOTY2IDMuMDA4IDIuNzE1cy0xLjA2NyAyLjcxNi0zLjAwOCAyLjcxNm0uMDY3LTcuNzkxaC01Ljc3NnYxNC4xNmgzLjAyOXYtNC4wMTNoMi43NDdjMy42ODQgMCA1Ljk3Ny0xLjk1NSA1Ljk3Ny01LjA4MyAwLTMuMTI3LTIuMjg2LTUuMDY4LTUuOTc3LTUuMDY4TTQwLjY2NiAxNS43OTNhNS4zNCA1LjM0IDAgMCAxLTIuNjEzLjY2MWMtMi43MyAwLTQuNzA5LTEuOTY2LTQuNzA5LTQuNjc0czEuOTgzLTQuNjc0IDQuNzA5LTQuNjc0YTQuNiA0LjYgMCAwIDEgMi43NTQuODY4bDIuMTctMS42MTQtLjE0NS0uMTI4Yy0xLjI2OC0xLjEyMy0yLjk1OC0xLjcyLTQuODk5LTEuNzItMi4xMDIgMC00LjAwOC43MTQtNS4zNyAyLjAxMS0xLjM2NCAxLjI5OC0yLjEyNSAzLjE0Ni0yLjEyNSA1LjE3NXMuNzU0IDMuOTA2IDIuMTE3IDUuMjU0YzEuMzY3IDEuMzQ3IDMuMjcyIDIuMDkzIDUuMzU3IDIuMDkzczQuMDg5LS43NjggNS4zODItMi4xNjVsLTEuOTU5LTEuNDU3ek0yMC44MiA0LjYwNWExMS44IDExLjggMCAwIDEgMS40MDIgMi4zMzhMMTEuNTc1IDE0Ljg0bC00LjQzOC0yLjgwNVY4LjY2bDQuNDM4IDIuODEyTDIwLjgyIDQuNjF6Ii8+PGcgY2xpcC1wYXRoPSJ1cmwoI2EpIiBkYXRhLWZpZ21hLXNraXAtcGFyc2U9InRydWUiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIzMjU2LjE3IiBoZWlnaHQ9IjMyNTYuMTciIHg9Ii0xNjI4LjA5IiB5PSItMTYyOC4wOSIgdHJhbnNmb3JtPSJtYXRyaXgoLjAwNjUzIC0uMDA4MzcgLjAwODM2IC4wMDY1IDExLjgzIDExLjgxNSkiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIHN0eWxlPSJiYWNrZ3JvdW5kOmNvbmljLWdyYWRpZW50KGZyb20gOTBkZWcsIzAwOTJkMyAwZGVnLCMwMDljNDEgMThkZWcsIzIxOWYzOCAxMDkuMTM2ZGVnLCNkMmQyNDIgMTQ4LjIyOWRlZywjZjdkZTAwIDE4Ni40ODZkZWcsI2U0ZDUwMCAyMTUuMDYzZGVnLCM2Y2I4OGIgMjUwLjA0MmRlZywjMDBhN2Q5IDI3My42ODRkZWcsIzAwOTJkMyAzNjBkZWcpO2hlaWdodDoxMDAlO3dpZHRoOjEwMCU7b3BhY2l0eToxIi8+PC9mb3JlaWduT2JqZWN0PjwvZz48cGF0aCBkPSJNMjMuMzY0IDkuNjU0Yy40MTggMi41My4wODIgNS4yNTgtMS4yMzIgNy43MDJhMTEuNzYgMTEuNzYgMCAwIDEtMjAuNDAyLjU3QTExLjc4NiAxMS43ODYgMCAwIDEgNC4wMDMgMi45MjkgMTEuNzYgMTEuNzYgMCAwIDEgMTEuNTIuMDAzYTExLjYzIDExLjYzIDAgMCAxIDcuNjQyIDIuNjNsLTIuMjg1IDEuN2MtMS43Mi0xLjEzMy0zLjMyMi0xLjYyNS01LjMtMS42MjlBOS4wNiA5LjA2IDAgMCAwIDUuNzg0IDQuOTYgOS4wNzcgOS4wNzcgMCAwIDAgOC45IDIwLjM4N2E5LjA2IDkuMDYgMCAwIDAgMTAuODU1LTQuMzFjLjU3OC0xLjE4NiAxLjA3MS0yLjI5MyAxLjA3MS00LjU1OHoiIGRhdGEtZmlnbWEtZ3JhZGllbnQtZmlsbD0ieyZxdW90O3R5cGUmcXVvdDs6JnF1b3Q7R1JBRElFTlRfQU5HVUxBUiZxdW90OywmcXVvdDtzdG9wcyZxdW90OzpbeyZxdW90O2NvbG9yJnF1b3Q7OnsmcXVvdDtyJnF1b3Q7OjAuMCwmcXVvdDtnJnF1b3Q7OjAuNjExNzY0NzI5MDIyOTc5NzQsJnF1b3Q7YiZxdW90OzowLjI1NDkwMTk3NTM5MzI5NTI5LCZxdW90O2EmcXVvdDs6MS4wfSwmcXVvdDtwb3NpdGlvbiZxdW90OzowLjA1MDAwMDAwMDc0NTA1ODA2MH0seyZxdW90O2NvbG9yJnF1b3Q7OnsmcXVvdDtyJnF1b3Q7OjAuMTI5NDExNzcxODkzNTAxMjgsJnF1b3Q7ZyZxdW90OzowLjYyMzUyOTQzNDIwNDEwMTU2LCZxdW90O2ImcXVvdDs6MC4yMTk2MDc4NDQ5NDg3Njg2MiwmcXVvdDthJnF1b3Q7OjEuMH0sJnF1b3Q7cG9zaXRpb24mcXVvdDs6MC4zMDMxNTUzNjI2MDYwNDg1OH0seyZxdW90O2NvbG9yJnF1b3Q7OnsmcXVvdDtyJnF1b3Q7OjAuODIzNTI5NDIyMjgzMTcyNjEsJnF1b3Q7ZyZxdW90OzowLjgyMzUyOTQyMjI4MzE3MjYxLCZxdW90O2ImcXVvdDs6MC4yNTg4MjM1NDM3ODcwMDI1NiwmcXVvdDthJnF1b3Q7OjEuMH0sJnF1b3Q7cG9zaXRpb24mcXVvdDs6MC40MTE3NDc2MzQ0MTA4NTgxNX0seyZxdW90O2NvbG9yJnF1b3Q7OnsmcXVvdDtyJnF1b3Q7OjAuOTY4NjI3NDUyODUwMzQxODAsJnF1b3Q7ZyZxdW90OzowLjg3MDU4ODI0MzAwNzY1OTkxLCZxdW90O2ImcXVvdDs6MC4wLCZxdW90O2EmcXVvdDs6MS4wfSwmcXVvdDtwb3NpdGlvbiZxdW90OzowLjUxODAxNTU2MzQ4ODAwNjU5fSx7JnF1b3Q7Y29sb3ImcXVvdDs6eyZxdW90O3ImcXVvdDs6MC44OTQxMTc2NTMzNjk5MDM1NiwmcXVvdDtnJnF1b3Q7OjAuODM1Mjk0MTI3NDY0Mjk0NDMsJnF1b3Q7YiZxdW90OzowLjAsJnF1b3Q7YSZxdW90OzoxLjB9LCZxdW90O3Bvc2l0aW9uJnF1b3Q7OjAuNTk3Mzk2MzczNzQ4Nzc5MzB9LHsmcXVvdDtjb2xvciZxdW90Ozp7JnF1b3Q7ciZxdW90OzowLjQyMzUyOTQxNjMyMjcwODEzLCZxdW90O2cmcXVvdDs6MC43MjE1Njg2NDQwNDY3ODM0NSwmcXVvdDtiJnF1b3Q7OjAuNTQ1MDk4MDY2MzI5OTU2MDUsJnF1b3Q7YSZxdW90OzoxLjB9LCZxdW90O3Bvc2l0aW9uJnF1b3Q7OjAuNjk0NTYxMDA0NjM4NjcxODh9LHsmcXVvdDtjb2xvciZxdW90Ozp7JnF1b3Q7ciZxdW90OzowLjAsJnF1b3Q7ZyZxdW90OzowLjY1NDkwMTk4MTM1Mzc1OTc3LCZxdW90O2ImcXVvdDs6MC44NTA5ODA0MDEwMzkxMjM1NCwmcXVvdDthJnF1b3Q7OjEuMH0sJnF1b3Q7cG9zaXRpb24mcXVvdDs6MC43NjAyMzQ0MTU1MzExNTg0NX0seyZxdW90O2NvbG9yJnF1b3Q7OnsmcXVvdDtyJnF1b3Q7OjAuMCwmcXVvdDtnJnF1b3Q7OjAuNTcyNTQ5MDQ1MDg1OTA2OTgsJnF1b3Q7YiZxdW90OzowLjgyNzQ1MDk5MDY3Njg3OTg4LCZxdW90O2EmcXVvdDs6MS4wfSwmcXVvdDtwb3NpdGlvbiZxdW90OzoxLjB9XSwmcXVvdDtzdG9wc1ZhciZxdW90OzpbeyZxdW90O2NvbG9yJnF1b3Q7OnsmcXVvdDtyJnF1b3Q7OjAuMCwmcXVvdDtnJnF1b3Q7OjAuNjExNzY0NzI5MDIyOTc5NzQsJnF1b3Q7YiZxdW90OzowLjI1NDkwMTk3NTM5MzI5NTI5LCZxdW90O2EmcXVvdDs6MS4wfSwmcXVvdDtwb3NpdGlvbiZxdW90OzowLjA1MDAwMDAwMDc0NTA1ODA2MH0seyZxdW90O2NvbG9yJnF1b3Q7OnsmcXVvdDtyJnF1b3Q7OjAuMTI5NDExNzcxODkzNTAxMjgsJnF1b3Q7ZyZxdW90OzowLjYyMzUyOTQzNDIwNDEwMTU2LCZxdW90O2ImcXVvdDs6MC4yMTk2MDc4NDQ5NDg3Njg2MiwmcXVvdDthJnF1b3Q7OjEuMH0sJnF1b3Q7cG9zaXRpb24mcXVvdDs6MC4zMDMxNTUzNjI2MDYwNDg1OH0seyZxdW90O2NvbG9yJnF1b3Q7OnsmcXVvdDtyJnF1b3Q7OjAuODIzNTI5NDIyMjgzMTcyNjEsJnF1b3Q7ZyZxdW90OzowLjgyMzUyOTQyMjI4MzE3MjYxLCZxdW90O2ImcXVvdDs6MC4yNTg4MjM1NDM3ODcwMDI1NiwmcXVvdDthJnF1b3Q7OjEuMH0sJnF1b3Q7cG9zaXRpb24mcXVvdDs6MC40MTE3NDc2MzQ0MTA4NTgxNX0seyZxdW90O2NvbG9yJnF1b3Q7OnsmcXVvdDtyJnF1b3Q7OjAuOTY4NjI3NDUyODUwMzQxODAsJnF1b3Q7ZyZxdW90OzowLjg3MDU4ODI0MzAwNzY1OTkxLCZxdW90O2ImcXVvdDs6MC4wLCZxdW90O2EmcXVvdDs6MS4wfSwmcXVvdDtwb3NpdGlvbiZxdW90OzowLjUxODAxNTU2MzQ4ODAwNjU5fSx7JnF1b3Q7Y29sb3ImcXVvdDs6eyZxdW90O3ImcXVvdDs6MC44OTQxMTc2NTMzNjk5MDM1NiwmcXVvdDtnJnF1b3Q7OjAuODM1Mjk0MTI3NDY0Mjk0NDMsJnF1b3Q7YiZxdW90OzowLjAsJnF1b3Q7YSZxdW90OzoxLjB9LCZxdW90O3Bvc2l0aW9uJnF1b3Q7OjAuNTk3Mzk2MzczNzQ4Nzc5MzB9LHsmcXVvdDtjb2xvciZxdW90Ozp7JnF1b3Q7ciZxdW90OzowLjQyMzUyOTQxNjMyMjcwODEzLCZxdW90O2cmcXVvdDs6MC43MjE1Njg2NDQwNDY3ODM0NSwmcXVvdDtiJnF1b3Q7OjAuNTQ1MDk4MDY2MzI5OTU2MDUsJnF1b3Q7YSZxdW90OzoxLjB9LCZxdW90O3Bvc2l0aW9uJnF1b3Q7OjAuNjk0NTYxMDA0NjM4NjcxODh9LHsmcXVvdDtjb2xvciZxdW90Ozp7JnF1b3Q7ciZxdW90OzowLjAsJnF1b3Q7ZyZxdW90OzowLjY1NDkwMTk4MTM1Mzc1OTc3LCZxdW90O2ImcXVvdDs6MC44NTA5ODA0MDEwMzkxMjM1NCwmcXVvdDthJnF1b3Q7OjEuMH0sJnF1b3Q7cG9zaXRpb24mcXVvdDs6MC43NjAyMzQ0MTU1MzExNTg0NX0seyZxdW90O2NvbG9yJnF1b3Q7OnsmcXVvdDtyJnF1b3Q7OjAuMCwmcXVvdDtnJnF1b3Q7OjAuNTcyNTQ5MDQ1MDg1OTA2OTgsJnF1b3Q7YiZxdW90OzowLjgyNzQ1MDk5MDY3Njg3OTg4LCZxdW90O2EmcXVvdDs6MS4wfSwmcXVvdDtwb3NpdGlvbiZxdW90OzoxLjB9XSwmcXVvdDt0cmFuc2Zvcm0mcXVvdDs6eyZxdW90O20wMCZxdW90OzoxMy4wNjE5MTczMDQ5OTI2NzYsJnF1b3Q7bTAxJnF1b3Q7OjE2LjcyMTY4NzMxNjg5NDUzMSwmcXVvdDttMDImcXVvdDs6LTMuMDYyMTQwMjI2MzY0MTM1NywmcXVvdDttMTAmcXVvdDs6LTE2LjczNzMzNzExMjQyNjc1OCwmcXVvdDttMTEmcXVvdDs6MTMuMDE2NDc3NTg0ODM4ODY3LCZxdW90O20xMiZxdW90OzoxMy42NzUwMjAyMTc4OTU1MDh9LCZxdW90O29wYWNpdHkmcXVvdDs6MS4wLCZxdW90O2JsZW5kTW9kZSZxdW90OzomcXVvdDtOT1JNQUwmcXVvdDssJnF1b3Q7dmlzaWJsZSZxdW90Ozp0cnVlfSIvPjxwYXRoIGZpbGw9IiMxRjJCM0UiIGQ9Ik00My4xNDIgMzYuMjE4YTMuNCAzLjQgMCAwIDEtLjc0OS42NDdxLS40NjUuMzA1LTEuMTEyLjU2N2E5LjQgOS40IDAgMCAxLTEuNDU3LjQwNSA4LjQgOC40IDAgMCAxLTEuNjk5LjE2MnEtMS43NCAwLTMuMTU1LS41MDYtMS40MTYtLjUwNi0yLjQyOC0xLjQzN2E2LjggNi44IDAgMCAxLTEuNTU3LTIuMzA5cS0uNTQ2LTEuMzU2LS41NDYtMy4wNzcgMC0xLjYuNTQ2LTIuOTM2YTYuNjUgNi42NSAwIDAgMSAxLjU1Ny0yLjMwOCA2Ljk1IDYuOTUgMCAwIDEgMi40MjgtMS40OThxMS40MzUtLjU0NyAzLjE5Ni0uNTQ3IDEuNjc4IDAgMi44NzIuNDI1IDEuMTk0LjQwNSAxLjgyLjg1djMuNTIzYTUuNSA1LjUgMCAwIDAtLjgwOS0uOTEgNS40IDUuNCAwIDAgMC0xLjA3Mi0uNzkgNS41IDUuNSAwIDAgMC0xLjMxNC0uNTQ3IDUgNSAwIDAgMC0xLjQ5Ny0uMjIzcS0xLjE1NCAwLTIuMDg0LjM2NS0uOTMuMzY0LTEuNTc4IDEuMDEyYTQuMyA0LjMgMCAwIDAtLjk5IDEuNThxLS4zNDUuOTEtLjM0NSAyLjAyNCAwIDEuMDMyLjMwNCAxLjk0NC4zMjMuODkuOTMgMS41NTkuNjI3LjY2OCAxLjU1OCAxLjA3My45My4zODQgMi4xNDQuNDA1LjkzIDAgMS43LS4yMDNhNiA2IDAgMCAwIDEuNDE1LS41NDZxLjY0OC0uMzQ1IDEuMTMzLS44MS40ODQtLjQ2NS43ODktMS4wMTN6TTU2LjI0OSAyNS45MzJoLTQuNzc0djExLjg0NWgtMi41MjlWMjUuOTMyaC00LjY5M3YtMi4zMjhINTYuMjV6TTYwLjkwMyAzMy4zNjN2NC40MTRoLTIuNTI5VjIzLjYwNGg0LjcxNHEzLjM1OCAwIDQuODU0IDEuMjE0IDEuNTE4IDEuMTk1IDEuNTE4IDMuNTg0IDAgMi40OS0xLjYxOSAzLjcyNnQtNC43NTMgMS4yMzV6bTAtNy40MzF2NS4xMDJoMi4zNjdxMS43NzkgMCAyLjY3LS42MDcuODktLjYyOC44OS0yLjA4NiAwLTEuMzE2LS44My0xLjg2Mi0uODI5LS41NDctMi42OS0uNTQ3ek04My45OTggMzcuNzc3aC0yLjY5bC0xLjM1Ni0zLjM2MUg3My40NmwtMS4zMzUgMy4zNmgtMi41N0w3NS4zIDIzLjYwNWgyLjg3MnptLTQuOTc2LTUuNjktMi4zMjctNS44MS0yLjMyNiA1Ljgxek04OS43MjQgMzAuNTY5bC00Ljc5NC02Ljk2NWgzLjAzNGwzLjYyMSA1LjM2NSAzLjg0NC01LjM2NWgyLjkzM2wtNS4wNTcgNi44MjMgNS4yMzkgNy4zNUg5NS41M2wtNC4wMjYtNS43MS0zLjg4MyA1LjcxaC0yLjk1NHpNOTguOTQ1IDMwLjY3cTAtMS42LjUyNi0yLjkzNi41NDctMS4zMzUgMS41MzctMi4zMDhhNi44IDYuOCAwIDAgMSAyLjM4Ny0xLjQ5OHExLjM5Ni0uNTQ3IDMuMTM2LS41NDcgMS42OTggMCAzLjA5NS41MDYgMS40MTYuNTA1IDIuNDA3IDEuNDU4YTYuMzUgNi4zNSAwIDAgMSAxLjUzNyAyLjI4OHEuNTQ2IDEuMzU2LjU0NiAzLjA3NyAwIDEuNi0uNTQ2IDIuOTM2YTYuNTUgNi41NSAwIDAgMS0xLjUxNyAyLjMwOHEtLjk5MS45NzItMi40MDcgMS41MTktMS4zOTYuNTI2LTMuMTE1LjUyNi0xLjcgMC0zLjExNS0uNDg2LTEuMzk3LS41MDYtMi4zODctMS40MzdhNi41IDYuNSAwIDAgMS0xLjUzOC0yLjMwOHEtLjU0Ni0xLjM3Ni0uNTQ2LTMuMDk4bTIuNjcuMDJxMCAxLjAzMi4zMDQgMS45NDQuMzIzLjkxLjk1IDEuNTguNjI3LjY2NiAxLjUzOCAxLjA3Mi45My4zODUgMi4xNDQuMzg1IDEuMTMyIDAgMi4wMjMtLjM2NWE0LjQgNC40IDAgMCAwIDEuNTM3LTEuMDEycS42NDgtLjY0OC45OTEtMS41NTkuMzQ0LS45My4zNDQtMi4wNDUgMC0xLjAzMi0uMzI0LTEuOTQ0YTQuMiA0LjIgMCAwIDAtLjkzLTEuNTc5IDQuNCA0LjQgMCAwIDAtMS41NTgtMS4wNTNxLS45MDktLjQwNS0yLjEyNC0uNDA1LTEuMTMyIDAtMi4wNDMuMzY1YTQuNCA0LjQgMCAwIDAtMS41NTcgMS4wMzIgNC41IDQuNSAwIDAgMC0uOTcxIDEuNTZxLS4zMjQuOTEtLjMyNCAyLjAyNE0xMTYuNzY3IDM3Ljc3N1YyMy42MDRoNi4xNDlxNC43NzQgMCA0Ljc3NCAzLjUyMyAwIDEuMjE0LS41MDUgMi4wMjQtLjUwNi44MS0xLjU5OCAxLjIzNSAxLjMxNC4yMjQgMS45MjEgMS4wNTMuNjA3LjgxLjYwNyAyLjIwNyAwIDEuMDk0LS4zODQgMS44ODNhMy4zIDMuMyAwIDAgMS0xLjExMyAxLjI5NnEtLjcwOC40ODYtMS43MzkuNzI5LTEuMDEyLjIyMy0yLjMwNi4yMjN6bTUuOTY3LTIuMzI5cTEuNDU3IDAgMi4xNDUtLjQ2NS42ODctLjQ4Ni42ODctMS41MiAwLTEuMDMtLjcyOC0xLjQ1Ny0uNzI4LS40MjUtMi4wNjMtLjQyNWgtMy40Nzl2My44Njd6bS0uMTgyLTUuODUxcTEuMjE0IDAgMS45MDItLjUwNi43MDgtLjUwNi43MDgtMS40MTggMC0uODUtLjYwNy0xLjI5Ni0uNTg2LS40NDQtMS45NDItLjQ0NWgtMy4zMTd2My42NjV6TTE0My43MzQgMzcuNzc3aC0yLjY5MWwtMS4zNTUtMy4zNjFoLTYuNDkzbC0xLjMzNSAzLjM2aC0yLjU2OWw1Ljc0NS0xNC4xNzJoMi44NzJ6bS00Ljk3Ni01LjY5LTIuMzI3LTUuODEtMi4zMjYgNS44MXpNMTU2LjAwMiAzMS42NDJoLTcuNzQ3djYuMTM1aC0yLjUyOVYyMy42MDRoMi41Mjl2NS43MWg3Ljc0N3YtNS43MWgyLjUyOXYxNC4xNzNoLTIuNTI5ek0xNjQuNzUgMzQuMTkzbDcuNzI3LTEwLjU5aDIuNzUxdjE0LjE3NGgtMi41MjlWMjcuMDI1bC03Ljc2NyAxMC43NTJoLTIuNzExVjIzLjYwNGgyLjUyOXpNMTg3Ljk1NSAzMS42NDJoLTYuNTEzdjMuODA2aDcuNDg0djIuMzI5aC0xMC4wMTNWMjMuNjA0aDkuNzl2Mi4zMjhoLTcuMjYxdjMuMzgxaDYuNTEzek0yMDYuODM0IDI5LjU3N2gyLjEwNGwzLjIxNi01Ljk3M2gyLjczMWwtMy43NDIgNi43NjIgNC4zNjkgNy40MWgtMy4wMTRsLTMuNTQtNi4xNzVoLTIuMTI0djYuMTc2aC0yLjUyOFYzMS42aC0yLjA4NGwtMy41NiA2LjE3NmgtMy4wMTRsNC4zNDktNy4yMDgtMy43ODItNi45NjVoMi44NzJsMy4xMTUgNS45NzNoMi4xMDR2LTUuOTczaDIuNTI4ek0yMjAuMTc5IDM0LjE5M2w3LjcyNy0xMC41OWgyLjc1MXYxNC4xNzRoLTIuNTI4VjI3LjAyNWwtNy43NjggMTAuNzUyaC0yLjcxVjIzLjYwNGgyLjUyOHpNMjMzLjg5OCAyNC42NTZxLjYwNi0uNDQ0IDEuOC0uODV0Mi44OTMtLjQwNXExLjE5MyAwIDIuMTY0LjIyMy45Ny4yMDIgMS42NTkuNjQ4LjcwOC40MjUgMS4wNzIgMS4wOTMuMzg0LjY2OS4zODQgMS42IDAgMi40NS0yLjUwOCAzLjM0IDMuMjM2LjQ4NiAzLjIzNiAzLjMyIDAgLjkxMi0uMzY0IDEuNzIyYTMuOCAzLjggMCAwIDEtMS4wOTIgMS4zNzdxLS43MjguNTY3LTEuODIxLjkxLTEuMDcyLjM0NS0yLjQ4OC4zNDVhOS43IDkuNyAwIDAgMS0xLjgyLS4xNjIgOSA5IDAgMCAxLTEuNTE3LS4zODUgOCA4IDAgMCAxLTEuMTc0LS41NjcgNCA0IDAgMCAxLS43NjgtLjY0N3YtMy4xMTlxLjMyNC41NDcuODI5IDEuMDEzdDEuMTczLjgxcS42NjcuMzQ0IDEuNDk3LjU0NmE4LjcgOC43IDAgMCAwIDEuODIxLjE4MyA1IDUgMCAwIDAgMS4yMTMtLjE0MnEuNTY3LS4xNDIuOTcxLS40MDUuNDI1LS4yODQuNjY4LS42ODguMjQzLS40MDYuMjQzLS45NTIgMC0uOTUxLS43NDktMS4zOTctLjcyOC0uNDQ2LTIuMzg3LS40NDZoLTIuMTQ0di0yLjA4NWgyLjEyNHEuNjg4IDAgMS4xNTMtLjE0Mi40NjUtLjE2Mi43NDgtLjQyNS4yODQtLjI2My40MDUtLjYwNy4xNDItLjM0NS4xNDItLjc1YTEuNjEgMS42MSAwIDAgMC0uNzY5LTEuNDE3IDIuNyAyLjcgMCAwIDAtLjg1LS4zMjQgNS4yMjUgNS4yMjUgMCAwIDAtMi41ODkuMDRxLS43MDguMjA0LTEuMzE1LjU2OC0uNTg2LjM0NC0xLjA3Mi43OS0uNDY1LjQ0NS0uNzY4Ljkxek0yNTcuNzc1IDMxLjY0MmgtNy43NDh2Ni4xMzVoLTIuNTI4VjIzLjYwNGgyLjUyOHY1LjcxaDcuNzQ4di01LjcxaDIuNTI4djE0LjE3M2gtMi41Mjh6TTI2Ni41MjIgMzQuMTkzbDcuNzI3LTEwLjU5SDI3N3YxNC4xNzRoLTIuNTI5VjI3LjAyNWwtNy43NjcgMTAuNzUyaC0yLjcxMVYyMy42MDRoMi41Mjl6Ii8+PGRlZnM+PGNsaXBQYXRoIGlkPSJhIj48cGF0aCBkPSJNMjMuMzY0IDkuNjU0Yy40MTggMi41My4wODIgNS4yNTgtMS4yMzIgNy43MDJhMTEuNzYgMTEuNzYgMCAwIDEtMjAuNDAyLjU3QTExLjc4NiAxMS43ODYgMCAwIDEgNC4wMDMgMi45MjkgMTEuNzYgMTEuNzYgMCAwIDEgMTEuNTIuMDAzYTExLjYzIDExLjYzIDAgMCAxIDcuNjQyIDIuNjNsLTIuMjg1IDEuN2MtMS43Mi0xLjEzMy0zLjMyMi0xLjYyNS01LjMtMS42MjlBOS4wNiA5LjA2IDAgMCAwIDUuNzg0IDQuOTYgOS4wNzcgOS4wNzcgMCAwIDAgOC45IDIwLjM4N2E5LjA2IDkuMDYgMCAwIDAgMTAuODU1LTQuMzFjLjU3OC0xLjE4NiAxLjA3MS0yLjI5MyAxLjA3MS00LjU1OHoiLz48L2NsaXBQYXRoPjwvZGVmcz48L3N2Zz4="
 function glyph(name,color='#56646d'){
  const d={
@@ -270,93 +266,223 @@ function glyph(name,color='#56646d'){
  }[name]
  return `<svg aria-hidden="true" class="glyph" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`
 }
-const demoName='Конструктор ДСЖ № 16'
-const pill=(text,kind='blue')=>'<span class="badge '+kind+'">'+text+'</span>'
-const cta=text=>'<span class="cta">'+text+'</span>'
 
-function productList(selected,active=selected?2:0){
- const states=[
-  ['В работе',1,'blue'],
-  ['В продаже',99,'green'],
-  ['На сопровождении',13,'service'],
-  ['Обслуживание завершено',72,'gray']
- ]
- const totals=[['Все',states.reduce((sum,state)=>sum+state[1],0)],...states]
- const filters=totals.map(([name,count],i)=>{
-  const label=i<3?name:'Сняты с продажи · '+name.toLowerCase()
-  return `<button type="button" data-status="${i}" aria-pressed="${i===active}" class="${i===active?'active':''}">${label}<span>${count}</span></button>`
- }).join('')
- const preview=selected && active===2
- const products=[demoName,'Защита семьи','Активный капитал','Семейный резерв','Будущее детей','Фонд здоровья']
- const rows=products.map((name,i)=>{
-  const state=active===2?1:[1,0,2,1,3,1][i]
-  if(active && state!==active-1)return ''
-  const [label,,color]=states[state]
-  const status=pill(state<2?label:'Снят с продажи · '+label.toLowerCase(),color)
-  return `<tr class="${preview&&!i?'picked':''}"><td><b>${name}</b></td><td>${['ДСЖ','НСЖ','ИСЖ'][i%3]}-0${16+i}</td><td>${i%3+1}.0</td><td>${status}</td><td>${glyph('right')}</td></tr>`
- }).join('')
- return `<div class="line"><strong>Продукты</strong>${cta(glyph('add','white')+' Создать продукт')}</div>
- <div class="filters" data-preview="${selected}">${filters}<span class="type-filter">Все типы ${glyph('down')}</span></div>
- <div class="split"><div class="sheet grow">
- <table><thead><tr><th>Название ${glyph('sort')}</th><th>Код</th><th>Версия</th><th>Статус</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
- ${preview?`<div class="sheet preview">${pill('В продаже','green')}<h3>${demoName}</h3>Код продукта<b>ДСЖ-016</b>Версия<b>1.0</b>Дата начала продаж<b>01.12.2026</b>${cta('Открыть карточку' + glyph('next','white'))}</div>`:''}</div>`
-}
-function creation(rules){
- const steps=['Основная информация','Условия действия','Правила и ограничения','Проверка']
- const current=rules?2:0
- const fields=[['Название продукта *',demoName],['Код продукта *','ДСЖ-016'],['Версия','1.0'],['Тип продукта *','ДСЖ '+glyph('down')],['Дата начала действия','01.12.2026']]
- const options=[['Расторжение договора','Клиент может прекратить договор досрочно'],['Индивидуальный тариф','Задаётся отдельно для каждого договора'],['Автопродление','Договор продлевается на следующий срок']]
- return `<div class="line"><strong>Создание продукта</strong><span class="saved">${glyph('check','#087966')} Черновик сохранён</span></div>
- <div class="split"><div class="steps">${steps.map((s,i)=>`<div class="${i===current?'active':''}"><em>${i<current?glyph('check','#087966'):i+1}</em>${s}</div>`).join('')}</div>
- <div class="sheet grow"><h3>${steps[current]}</h3>
- ${rules?options.map(([title,hint],i)=>`<div class="line rule"><div><b>${title}</b><small>${hint}</small></div><div class="toggle ${i?'off':''}"></div></div>`).join(''):
- '<div class="formgrid">'+fields.map(([label,value])=>`<div>${label}<div class="box">${value}</div></div>`).join('')+'</div>'}
- <div class="line actions"><b>${rules?glyph('back','#087966')+' Назад':'Сохранить и выйти'}</b>${cta((rules?'Проверить данные':'Далее') + glyph('next','white'))}</div></div></div>`
-}
-function productCard(){
- return `<div class="line"><strong>${demoName}</strong>${pill('В работе')}<b>Версия 1.0</b></div>
- <div class="success">${glyph('check','#087966')} Продукт создан. Продолжите настройку, чтобы подготовить его к продаже.</div>
- <div class="split"><div class="sheet grow"><h3>Основная информация</h3>
- ${[['Код продукта','ДСЖ-016'],['Тип продукта','ДСЖ'],['Дата начала действия','01.12.2026'],['Автопродление','Нет']].map(([k,v])=>`<div class="line rule">${k}<b>${v}</b></div>`).join('')}
- </div><div class="sheet grow"><div class="line"><h3>Подготовка к продаже</h3><b>1 из 4</b></div>
- <div class="progress"></div><div class="tasks"><b class="saved">${glyph('check','#087966')} Основная информация</b>${glyph('pending')} Характеристики продукта<br>${glyph('pending')} Программы страхования<br>${glyph('pending')} Проверка параметров</div>${cta('Добавить характеристики' + glyph('next','white'))}</div></div>`
-}
-
-const screenSizes=[[486,265],[503,265],[484,265],[503,264],[483,264]]
-function screenMarkup(scene,title){
- const content=scene<2?productList(scene===1):scene<4?creation(scene===3):productCard()
- return `<div class="mock" role="group" aria-label="Новый макет. ${title}"><div class="bar"><img class="sber-logo" src="${logoSource}" alt="СберСтрахование жизни">${scene<2?'<div class="bar-search">Поиск<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#56646d" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></div>':'<div class="bar-back">К списку продуктов</div>'}<div class="profile"><b>АА</b>${glyph('down')}</div></div><div class="workspace">${content}</div></div>`
-}
-
-if(typeof module!=='undefined' && module.exports)module.exports={screenMarkup,screenSizes,glyph}
-
-if(typeof document!=='undefined')document.addEventListener('click',event=>{
- const button=event.target.closest('[data-status]')
- if(!button)return
- const active=Number(button.dataset.status)
- const selected=button.closest('.filters').dataset.preview==='true'
- const workspace=button.closest('.workspace')
- workspace.innerHTML=productList(selected,active)
- workspace.querySelector('[data-status="'+active+'"]').focus({preventScroll:true})
+const screenSizes=[[1458,795],[1509,795],[1452,795],[1509,792],[1449,792]]
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const btn=(act,t,c='',a='')=>`<button type="button" class="${c}" data-do="${act}" ${a}>${t}</button>`
+const pick=(act,t,on)=>btn(act,t,on?'chosen':'',`aria-pressed="${on}"`)
+const line=(a,b)=>`<div class="line">${a}${b}</div>`
+const info=(k,v)=>line(`<small>${k}</small>`,`<b>${v}</b>`)
+const statuses=['Все','В работе','В продаже','На сопровождении','Обслуживание завершено']
+const kinds=['Все','ИСЖ','НСЖ','ДСЖ']
+const badge=i=>`<span class="badge ${['','blue','green','service','gray'][i]}"><i></i>${i>2?'Снят с продажи · '+statuses[i].toLowerCase():statuses[i]}</span>`
+const rows=[
+ ['КДСЖ Товарный кредит',3,1],['КДСЖ ПК Конструктор_NEW (2026)',3,9],['Рассрочка в плюсе',2,1],['Финансовый щит здоровья',3,2],
+ ['Конструктор ДСЖ ver 16',3,8],['Удобная страховка',3,3],['КДСЖ ПК Комфортная защита',3,3],['ДСЖ ПУ Страховка с выгодой',3,2]]
+let products
+const sampleProducts=()=>Array.from({length:195},(_,i)=>{
+ const [name,type,v]=rows[i]||[['Защита семьи','Активный капитал','Семейный резерв','Будущее детей'][i%4]+' № '+i,i%3+1,i%5+1]
+ return [name,kinds[type],i===4?'SBI_CLBUILDER_V16':'SBI_'+String(i+1).padStart(4,'0'),v+'.0',i<68?2:i===68?1:i<122?3:4]
 })
+const versions=p=>[[p[3],p[4]],...[1,2].filter(n=>parseInt(p[3])>n).map(n=>[(parseInt(p[3])-n)+'.0',n+2])]
+function versionList(s){
+ return versions(s.product).map(([v,status],i)=>pick('ver:'+i,`<b>Версия ${esc(v)}</b>${badge(status)}`,s.ver===i)).join('')
+}
+function productList(s){
+ const filtered=products.filter(p=>(!s.type||p[1]===kinds[s.type])&&p.slice(0,4).join(' ').toLowerCase().includes(s.query.trim().toLowerCase()))
+ const list=filtered.filter(p=>!s.status||p[4]===s.status)
+ if(s.sort!=null)list.sort((a,b)=>s.dir*String(a[s.sort]).localeCompare(String(b[s.sort]),'ru',{numeric:true}))
+ const start=s.page*8
+ const filters=statuses.map((n,i)=>pick('status:'+i,(i>2?'Сняты с продажи · '+n.toLowerCase():n)+`<span>${i?filtered.filter(p=>p[4]===i).length:filtered.length}</span>`,s.status===i)).join('')
+ const preview=s.preview?`<div class="sheet peek">${line('<small>Выбранный продукт</small>',btn('close','×','cross','aria-label="Закрыть"'))}
+ <h3>${esc(s.product[0])}</h3>${info('Код',s.product[2])}${info('Тип',s.product[1])}${info('Дата создания','23.10.2025')}
+ <h4>Версии продукта</h4><div class="versions">${versionList(s)}</div>${btn('open','Открыть продукт '+glyph('next','white'),'cta')}</div>`:''
+ return line('<strong>Продукты</strong>',btn('new',glyph('add','white')+'Создать продукт','cta'))+
+ `<div class="filters">${filters}</div><div class="split"><div class="sheet kinds"><h4>Тип продукта</h4>${kinds.map((t,i)=>pick('type:'+i,t,i===s.type)).join('')}</div>
+ <div class="sheet grow"><table><thead><tr>${['Наименование','Тип','Код','Версия','Статус'].map((t,i)=>`<th>${btn('sort:'+i,t+(s.sort===i?s.dir===1?' ↑':' ↓':' ↕'))}</th>`).join('')}</tr></thead>
+ <tbody>${list.slice(start,start+8).map(p=>`<tr data-do="row:${products.indexOf(p)}" class="${s.preview&&s.product===p?'chosen':''}"><td>${btn('row:'+products.indexOf(p),esc(p[0]))}</td><td>${esc(p[1])}</td><td>${esc(p[2])}</td><td>${esc(p[3])}</td><td>${badge(p[4])}</td></tr>`).join('')}</tbody></table>
+ ${line(`<small>${list.length?`${start+1}–${Math.min(start+8,list.length)} из ${list.length}`:'Продуктов не найдено'}</small>`,`<div class="cluster">${btn('prev',glyph('back'),'outline',`aria-label="Назад" ${start?'':'disabled'}`)}${s.page+1} / ${Math.max(1,Math.ceil(list.length/8))}${btn('next',glyph('next'),'outline',`aria-label="Вперёд" ${start+8>=list.length?'':'disabled'}`)}</div>`)}</div>${preview}</div>`
+}
+
+
+const groups=['Основная информация','Условия страхования','Параметры по умолчанию','Правила оформления','Дополнительные настройки','Проверка данных']
+// Подпись, тип элемента, значение, подсказка, индекс связанного переключателя
+const fields=[
+ [
+ ['Наименование','text','','Например, «Защита семьи»'],
+ ['Код','text','','Идентификатор продукта в системе'],
+ ['Версия','number','1.0','Номер создаваемой версии'],
+ ['Тип продукта',kinds.slice(1),''],
+ ['Дата создания','date','2026-12-05']
+ ],[
+ ['Групповой полис'],['Инвестиционный полис'],['Обязательность застрахованного',['Да','Нет'],'Да'],['Обязательность сегмента'],
+ ['Признак продукта',['Массовый','Индивидуальный'],'Массовый'],['Кредитный продукт'],['Тип продукта для отчетности',['Страхование жизни','НС'],'Страхование жизни'],['Присутствует ДИД']
+ ],[
+ ['Валюта по умолчанию',['Российский рубль','Юань'],'Российский рубль'],['Банк по умолчанию (продавец)','text','ПАО СБЕРБАНК'],
+ ['Страхователь по умолчанию для групповых полисов','text','ПАО СБЕРБАНК'],['Канал продаж по умолчанию',['Банк','Онлайн'],''],
+ ['Период оплаты по умолчанию',['Единовременно','Ежемесячно'],'Единовременно'],['Присутствуют экстрапремии'],['Рассчитывать тариф для продукта в карточке полиса'],['Выкупные суммы для продукта']
+ ],[
+ ['Меняется застрахованный в убытках'],['Обязательность условий инвестирования'],['Проверять на уникальность застрахованного в групповом договоре'],['Разделять сумму с покрытия по рассрочкам'],
+ ['Удалять групповые полисы после удаления индивидуальных',null,'Да','Вместе с индивидуальным полисом удалится связанный групповой.'],['Считать число полисов от числа групповых полисов'],['Полис по умолчанию оплачен',null,'Нет','Новый полис сразу получит отметку об оплате.'],['Допустимо создание нескольких экземпляров одного покрытия'],['Разрешено сохранять несколько программ в один групповой полис'],['Предоставление в банк']
+ ],[
+ ['Сдвиг даты релиза','number','','Количество дней относительно даты релиза'],['Отключить привязку к справочнику «Условия инвестирования»',['Нет','Да'],'Нет'],
+ ['Новая схема смены статусов у полиса','switch','Нет','Включите, чтобы указать дату перехода на новую схему.'],['Дата начала новой схемы смены статусов у полиса','date','','',2],
+ ['Автоматизированный процесс «Не вступил в силу»','switch','Нет','Включите, чтобы задать дату запуска процесса.'],['Дата начала процесса «Не вступил в силу»','date','','',4]
+ ]]
+const defaults=()=>fields.map(g=>g.map(([,type,v])=>v??(type?'':'Нет')))
+const visibleField=(s,g,f)=>f[4]==null||s.values[g][f[4]]==='Да'
+function fieldError(s,g,i){
+ const v=s.values[g][i].trim()
+ if(!v&&(g===0||fields[g][i][4]!=null))return ['Введите наименование','Укажите код','Введите версию','Выберите тип продукта','Выберите дату'][g===0?i:4]
+ if(!g&&i===2&&Number(v)<=0)return 'Версия должна быть больше нуля'
+}
+function param(s,g,f,i){
+ const [label,type,,hint,dep]=f,v=s.values[g][i],id=g+'-'+i
+ const err=s.errors&&fieldError(s,g,i)
+ const attrs=`data-field="${id}" aria-label="${label}" aria-invalid="${!!err}" ${!g||dep!=null?'required':''}`
+ const control=!type?`<div class="binary">${['Нет','Да'].map((t,n)=>pick(`binary:${i}:${n}`,t,t===v)).join('')}</div>`:
+ type==='switch'?btn('toggle:'+i,'<i></i>','switch',`role="switch" aria-label="${label}" aria-checked="${v==='Да'}"`):
+ Array.isArray(type)?`<select ${attrs}>${['',...type].map(t=>`<option value="${t}" ${v===t?'selected':''}>${t||'Выберите значение'}</option>`).join('')}</select>`:
+ `<input ${attrs} type="${type}" value="${esc(v)}" ${type==='number'?'step="any"':''} placeholder="Введите значение">`
+ return `<div class="param ${!type||type==='switch'?'pair':''} ${(!g&&!i)||type==='switch'||dep!=null?'wide':''}"><div>${label}${!g||dep!=null?' *':''}${hint&&(!type||type==='switch')?`<small>${hint}</small>`:''}</div>${control}${err?`<small class="invalid">${err}</small>`:type&&hint&&type!=='switch'?`<small>${hint}</small>`:''}</div>`
+}
+const displayValue=v=>esc(/^\d{4}-\d\d-\d\d$/.test(v)?v.split('-').reverse().join('.'):v||'не задано')
+function creation(s){
+ const g=s.step
+ const steps=groups.map((t,i)=>pick('step:'+i,`<em>${i+1}</em>${t}`,i===g)).join('')
+ const review=fields.map((group,j)=>{
+  const entries=group.map((f,i)=>visibleField(s,j,f)?[f[0],displayValue(s.values[j][i])]:null).filter(Boolean)
+  const limit=[5,3,2,2,2][j]
+  const more=entries.length>limit?btn('more:'+j,s.expanded[j]?'Свернуть':'Ещё '+(entries.length-limit)+' '+glyph('down'),'more'):''
+  const text=entries.slice(0,s.expanded[j]?undefined:limit).map(([k,v])=>`${k} — <b>${v}</b>`).join(' &nbsp; · &nbsp; ')
+  return `<div class="summary">${line(`<b>${groups[j]}</b>`,`<div class="cluster">${more}${btn('edit:'+j,'Изменить','linker')}</div>`)}<small>${text}</small></div>`
+ }).join('')
+ return line(`<strong>${s.editing?'Редактирование продукта':s.version?'Создание версии':'Создание продукта'}</strong>`,`<small>Шаг ${g+1} из 6</small>`)+`<div class="split formwrap"><div class="sheet rail"><h4>Разделы формы</h4>${steps}</div>
+ <div class="sheet grow editor">${line(`<h3>${groups[g]}</h3>`,`<small>${g===5?'Проверьте значения перед сохранением':!g?'* Обязательные поля':g===4?'* Обязательно при включении':'Дополнительные параметры'}</small>`)}
+ ${g===5?review:`<div class="params">${fields[g].map((f,i)=>visibleField(s,g,f)?param(s,g,f,i):'').join('')}</div>`}
+ <div class="foot">${line(btn(g?'back':'list',g?'Назад':'Отмена','outline'),`<div class="cluster">${g<4?btn('review','Перейти к проверке','linker'):''}${btn('continue',g===5?s.editing?'Сохранить изменения':s.version?'Создать версию':'Создать продукт':g===4?'Проверить данные':'Далее '+glyph('next','white'),'cta')}</div>`)}</div></div></div>`
+}
+
+
+function productCard(s){
+ const [v,status]=versions(s.product)[s.ver],name=esc(s.product[0])
+ const hasProgram=!s.product.data||s.product[2]==='SBI_CLBUILDER_V16'
+ const tabs=['Обзор','Характеристики · 1','Программы · '+Number(hasProgram),'Шаблон реестра · 0/0','История версий']
+ const block=(g,title,ids)=>`<div class="sheet">${line(`<h3>${title}</h3>`,btn('modify:'+g,'Редактировать','linker'))}${ids.map(i=>info(fields[g][i][0],displayValue(s.values[g][i]))).join('')}</div>`
+ const overview=`<div class="overview">${block(0,'Основные сведения',[1,3,4])}${block(1,'Условия страхования',[0,1,2,3,4])}${block(2,'Финансовые параметры',[0,4,1,5])}${block(3,'Правила оформления',[6,3,9])}</div>`
+ const body=[overview,info('Признак продукта',esc(s.values[1][4])),hasProgram?'Защита жизни заемщика (возраст Застрахованного до 75 лет, ВП ФЛ) вер. 1':'Программы пока не добавлены',info('Количество полей выбрано / всего','0 / 0'),`<div class="versions">${versionList(s)}</div>`][s.tab]
+ return line(`<div class="cluster"><strong>${name}</strong>${badge(status)}</div>`,`<div class="cluster">${status===2?btn('remove','Снять с продажи','outline risky'):''}${btn('version',glyph('add','white')+'Создать новую версию','cta')}</div>`)+
+ `<div class="meta">Версия ${esc(v)} &nbsp; · &nbsp; ${esc(s.product[2])}</div>
+ <div class="filters">${tabs.map((t,i)=>pick('tab:'+i,t,s.tab===i)).join('')}</div>${s.tab?`<div class="sheet"><h3>${tabs[s.tab]}</h3>${body}</div>`:body}
+ ${s.modal?`<div class="veil"><div class="sheet" role="alertdialog" aria-label="Снять с продажи?"><h3>Снять с продажи?</h3><b>${name} · Версия ${esc(v)}</b><p>После подтверждения продукт станет недоступен для оформления новых договоров.</p><small>Демонстрация. Данные в сервисе не изменятся.</small>${line(btn('cancel','Отмена','outline'),btn('confirm','Снять с продажи','cta red'))}</div></div>`:''}`
+}
+function loadProduct(s){
+ const p=s.product
+ s.values=p.data?structuredClone(p.data):defaults()
+ s.values[0]=[p[0],p[2],versions(p)[s.ver][0],p[1],p.data?.[0][4]||'2025-10-23']
+ if(!p.data){s.values[1][0]='Да';s.values[1][2]='Нет'}
+ s.mode='card';s.tab=0
+}
+function demoBody(s){
+ const searchBar=`<div class="bar-search"><input aria-label="Поиск продуктов" placeholder="Поиск" value="${esc(s.query)}" data-query><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#56646d" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></div>`
+ return `<div class="bar"><img class="sber-logo" src="${logoSource}" alt="СберСтрахование жизни">${s.mode==='list'?searchBar:btn('list','К списку продуктов','bar-back')}<div class="profile"><b>АА</b>${glyph('down')}</div></div><div class="workspace">${s.mode==='list'?productList(s):s.mode==='form'?creation(s):productCard(s)}</div>`
+}
+let demo
+function screenMarkup(index,title,variant=''){
+ const [w,h]=screenSizes[index]
+ products=sampleProducts()
+ const s=demo={expanded:[],type:0,status:index===1?2:0,query:'',page:0,preview:index===1,product:products[4],ver:0,mode:index<2?'list':'form',values:defaults(),step:index===3?4:0}
+ if(index===4)loadProduct(s)
+ if(index===3||variant)s.values[0]=['Защита семьи','SBI_FAMILY','1.0','НСЖ','2026-12-05']
+ if(variant==='errors'){s.step=0;s.values[0][1]='';s.values[0][3]='';s.errors=true}
+ if(variant==='dependent'){s.step=4;s.values[4][2]='Да';s.values[4][3]='2027-01-01'}
+ if(variant==='review')s.step=5
+ return `<div class="mock" style="min-height:${Math.round(1440*h/w)}px" role="group" aria-label="Новый макет. ${esc(title)}">${demoBody(s)}</div>`
+}
+function demoAction(s,action){
+ const [cmd,a,b]=action.split(':'),i=Number(a)
+ if(s.modal&&!['cancel','confirm'].includes(cmd))return
+ switch(cmd){
+ case 'type':case 'status':s[cmd]=i;s.page=0;s.preview=false;break
+ case 'sort':s.dir=s.sort===i?-s.dir:1;s.sort=i;s.page=0;break
+ case 'prev':s.page--;s.preview=false;break
+ case 'next':s.page++;s.preview=false;break
+ case 'row':s.product=products[i];s.preview=true;s.ver=0;break
+ case 'close':s.preview=false;break
+ case 'ver':s.ver=i;if(s.mode==='card')loadProduct(s);break
+ case 'list':s.mode='list';s.preview=false;break
+ case 'open':loadProduct(s);break
+ case 'tab':s.tab=i;break
+ case 'remove':s.modal=true;break
+ case 'cancel':s.modal=false;break
+ case 'confirm':s.product[4]=3;s.modal=false;s.status=0;s.page=0;break
+ case 'new':case 'version':case 'modify':
+  s.version=cmd==='version';s.editing=cmd==='modify'
+  if(s.version)s.values[0][2]=(parseInt(s.product[3])+1)+'.0'
+  if(cmd==='new')s.values=defaults()
+  s.mode='form';s.step=i||0;s.errors=false;break
+ case 'toggle':s.values[s.step][i]=s.values[s.step][i]==='Да'?'Нет':'Да';break
+ case 'binary':s.values[s.step][i]=b==='1'?'Да':'Нет';break
+ case 'more':s.expanded[i]=!s.expanded[i];break
+ case 'back':s.step--;break
+ case 'step':case 'edit':case 'continue':case 'review':{
+  const target=cmd==='review'?5:cmd==='continue'?s.step+1:i
+  if(target>=5||cmd==='continue'){
+   const invalid=fields.findIndex((group,g)=>(target>=5||g===s.step)&&group.some((f,j)=>visibleField(s,g,f)&&fieldError(s,g,j)))
+   if(invalid>=0){s.step=invalid;s.errors=true;break}
+  }
+  s.errors=false
+  if(target<6){s.step=target;break}
+  const [name,code,v,type]=s.values[0]
+  const p=[name,type,code,v,s.editing?s.product[4]:1]
+  p.data=structuredClone(s.values)
+  if(s.editing)Object.assign(s.product,p)
+  else {products.unshift(p);s.product=p}
+  s.ver=0;s.status=s.type=s.page=0;s.query='';loadProduct(s)
+ }
+ }
+}
+if(typeof document!=='undefined'){
+ const redraw=()=>document.querySelectorAll('.stage .mock,.canvas .mock').forEach(el=>el.innerHTML=demoBody(demo))
+ document.addEventListener('click',e=>{
+  const control=e.target.closest('.mock [data-do]')
+  if(!control)return
+  const root=control.closest('.mock')
+  demoAction(demo,control.dataset.do)
+  redraw()
+  root.querySelector('.veil button,[aria-invalid=true]')?.focus({preventScroll:true})
+ })
+ document.addEventListener('input',e=>{
+  const el=e.target
+  if(!el.closest('.mock'))return
+  if(el.hasAttribute('data-query')){
+   demo.query=el.value;demo.page=0;demo.preview=false
+   document.querySelectorAll('.mock .workspace').forEach(w=>w.innerHTML=productList(demo))
+   document.querySelectorAll('[data-query]').forEach(input=>{if(input!==el)input.value=el.value})
+  }
+  if(el.dataset.field){
+   const [g,i]=el.dataset.field.split('-').map(Number)
+   demo.values[g][i]=el.value
+   document.querySelectorAll(`[data-field="${el.dataset.field}"]`).forEach(input=>{
+    if(input!==el)input.value=el.value
+    if(!fieldError(demo,g,i)){input.setAttribute('aria-invalid','false');input.parentElement.querySelector('.invalid')?.remove()}
+   })
+  }
+ })
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&demo?.modal&&document.querySelector('.mock .veil')){e.preventDefault();demo.modal=false;redraw()}
+ })
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={screenMarkup,screenSizes,glyph}
 
 function mount(canvas,title){
  const index=Number(canvas.dataset.screen)-1
- const [width,height]=screenSizes[index]
- canvas.style.setProperty('--height',Math.round(1440*height/width)+'px')
- canvas.innerHTML=screenMarkup(index,title)
- for(const [selector,child] of [['.badge','dot'],['.toggle','knob'],['.progress','fill']]){
-  canvas.querySelectorAll(selector).forEach(el=>el.insertAdjacentHTML('afterbegin','<i class="'+child+'"></i>'))
- }
+ canvas.innerHTML=screenMarkup(index,title,canvas.dataset.variant||new URLSearchParams(location.search).get('state')||'')
 }
 const surface=document.querySelector('.canvas')
 if(surface){
  mount(surface,document.title)
- if(location.search==='?size=original'){
-  const [w,h]=screenSizes[Number(surface.dataset.screen)-1]
-  surface.style.zoom=w/1440
-  surface.style.setProperty('--height',1440*h/w+'px')
- }
+ if(location.search.includes('size=original'))surface.style.zoom=screenSizes[Number(surface.dataset.screen)-1][0]/1440
 }
 
 const source=document.querySelector('#source')
@@ -364,17 +490,19 @@ const choices=document.querySelector('#choices')
 const report=document.querySelector('#report')
 const submit=document.querySelector('button')
 const size=document.querySelector('select')
+const mapping=[0,1,2,3,4,2,3,3]
 titles.forEach((title,i)=>{
  choices.insertAdjacentHTML('beforeend','<label><input type="checkbox" checked>'+title+'<small></small></label>')
  const canvas=document.createElement('div')
  canvas.className='canvas'
- canvas.dataset.screen=i+1
+ canvas.dataset.screen=mapping[i]+1
+ canvas.dataset.variant=['errors','dependent','review'][i-5]||''
  source.append(canvas)
  mount(canvas,title)
 })
 function updateSizes(){
  choices.querySelectorAll('small').forEach((label,i)=>{
-  const [w,h]=screenSizes[i]
+  const [w,h]=screenSizes[mapping[i]]
   label.textContent=size.value==='original'?w+' × '+h:'1440 × '+Math.round(1440*h/w)
  })
 }
@@ -408,6 +536,11 @@ function capture(el,parent){
    }
   }
  }
+ if(el.matches('input,select')){
+  const value=el.tagName==='SELECT'?el.selectedOptions[0].textContent:el.type==='date'?el.value.split('-').reverse().join('.'):el.value
+  out.children.push({text:value||el.placeholder,x:parseFloat(style.paddingLeft),y:(r.height-18)/2,w:r.width-20,h:18,size:14,weight:400,color:value?style.color:'rgb(89, 105, 118)'})
+  return out
+ }
  for(const node of el.childNodes){
   if(node.nodeType===1){
    const child=capture(node,r)
@@ -433,7 +566,7 @@ submit.onclick=async()=>{
   const el=source.children[i].firstElementChild
   const data=capture(el,el.getBoundingClientRect())
   data.name='0'+(i+1)+' · '+titles[i]
-  data.target=size.value==='original'?screenSizes[i]:[data.w,data.h]
+  data.target=size.value==='original'?screenSizes[mapping[i]]:[data.w,data.h]
   frames.push(data)
  })
  if(!frames.length){report.textContent='Выберите хотя бы один экран';return}

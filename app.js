@@ -53,7 +53,7 @@ function render(){
  $('.page').classList.toggle('search-results',!!query)
  $('#catalog').hidden=$('.heading').hidden=examples||audit
  if(examples){
-  if(/^[1-5]$/.test(screen)){scene=Number(screen)-1;after=false}
+  if(/^[1-5]$/.test(screen)){scene=Number(screen)-1;after=location.hash.split('/')[2]==='after';variant=location.hash.split('/')[3]||''}
   showExamples()
  }
  if(audit||query)showHypotheses(query)
@@ -99,6 +99,7 @@ function notify(msg){
  timer=setTimeout(()=>$('#toast').textContent='',2200)
 }
 document.onclick=async e=>{
+ if(e.target.closest('.mock'))return
  const a=e.target.closest('a')
  if(a && a.hash===location.hash)reset()
  if(e.target.closest('#menu,#shade'))document.body.classList.toggle('open')
