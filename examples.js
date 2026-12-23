@@ -15,15 +15,22 @@ function productList(selected){
  const states=[
   ['В работе',1,'blue'],
   ['В продаже',99,'green'],
-  ['Сняты с продажи · на сопровождении',13,'service'],
-  ['Сняты с продажи · обслуживание завершено',72,'gray']
+  ['На сопровождении',13,'service'],
+  ['Обслуживание завершено',72,'gray']
  ]
  const totals=[['Все',states.reduce((sum,state)=>sum+state[1],0)],...states]
- const filters=totals.map(([name,count],i)=>`<b class="${i===(selected?2:0)?'active':''}">${name.replace(' · ','<br>')}<span>${count}</span></b>`).join('')
+ const labels=totals.map(([name,count],i)=>`<b class="${i===(selected?2:0)?'active':''}">${name}<span>${count}</span></b>`)
+ const filters=labels.slice(0,3).join('')+`
+  <details class="retired">
+   <summary>Сняты с продажи <span>${states[2][1]+states[3][1]}</span></summary>
+   <div>${labels.slice(3).join('')}</div>
+  </details>`
  const products=[demoName,'Защита семьи','Активный капитал','Семейный резерв','Будущее детей','Фонд здоровья']
  const rows=products.map((name,i)=>{
-  const [label,,color]=states[selected?1:[1,0,2,1,3,1][i]]
-  const status=pill(label.replace('Сняты','Снят'),color)
+  const state=selected?1:[1,0,2,1,3,1][i]
+  const [label,,color]=states[state]
+  const status=state<2?pill(label,color):
+   `<div class="retired-row">${pill('Снят с продажи',color)}<small>${label}</small></div>`
   return `<tr class="${selected&&!i?'picked':''}"><td><b>${name}</b></td><td>${['ДСЖ','НСЖ','ИСЖ'][i%3]}-0${16+i}</td><td>${i%3+1}.0</td><td>${status}</td><td>›</td></tr>`
  }).join('')
  return `<div class="line"><strong>Продукты</strong>${cta('＋ Создать продукт')}</div>
@@ -70,10 +77,11 @@ function showExamples(){
  $('[data-step="-1"]').innerHTML=$('[data-step="1"]').innerHTML=icon('right')
  $('#expand').innerHTML=icon('arrow')
  const content=scene<2?productList(scene===1):scene<4?creation(scene===3):productCard()
- const view=after?`<div class="mock" role="img" aria-label="Новый макет. ${title}"><div class="bar">${$('.brand').innerHTML}<span>Продукты</span><em>АА</em></div><div class="workspace">${content}</div></div>`:`<img src="examples/${scene+1}.png" alt="Исходный экран. ${label}">`
+ const view=after?`<div class="mock" role="group" aria-label="Новый макет. ${title}"><div class="bar">${$('.brand').innerHTML}<span>Продукты</span><em>АА</em></div><div class="workspace">${content}</div></div>`:`<img src="examples/${scene+1}.png" alt="Исходный экран. ${label}">`
  document.querySelectorAll('.stage').forEach(el=>el.innerHTML=view)
 }
 document.addEventListener('click',e=>{
+ document.querySelectorAll('.retired[open]').forEach(el=>{if(!el.contains(e.target))el.open=false})
  const button=e.target.closest('#examples button')
  if(!button)return
  const {mode,step,scene:index}=button.dataset

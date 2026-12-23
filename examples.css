@@ -88,8 +88,8 @@ dialog .stage:has(.mock){width:850px}
 .mock .sheet{min-width:0}
 dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
 .service{background:#fff1d6;color:#86500b}
-.mock .filters{justify-content:space-between;gap:.4cqw;margin:.8cqw 0}
-.mock .filters b{display:flex;align-items:center;gap:.7cqw;padding:.5cqw .8cqw;font-size:1.32cqw;line-height:1.25}
+.mock .filters{justify-content:flex-start;gap:1.4cqw;margin:1.4cqw 0}
+.mock .filters b,.retired summary{display:flex;align-items:center;gap:.7cqw;padding:.5cqw .8cqw;font-size:1.32cqw;line-height:1.25}
 .mock .filters span{padding:.2cqw .6cqw;border-radius:2cqw;background:#e1e7ec;color:#445260;font-size:1.2cqw;font-variant-numeric:tabular-nums}
 .mock .filters .active span{background:#087966;color:white}
 #demoCounts{display:block;margin-top:10px}
@@ -99,3 +99,14 @@ dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
 #research dt{font-weight:500;color:var(--accent)}
 #research dd{margin:0;max-width:80ch}
 @media(max-width:760px){#research div{grid-template-columns:1fr;gap:5px}}
+.retired{position:relative}
+.retired summary{cursor:pointer;font-weight:500;list-style:none;border-radius:.8cqw}
+.retired summary::-webkit-details-marker{display:none}
+.retired summary:after{content:'';width:.55cqw;height:.55cqw;border:solid currentColor;border-width:0 .14cqw .14cqw 0;transform:translateY(-20%) rotate(45deg)}
+.retired[open] summary:after{transform:rotate(225deg)}
+.retired[open] summary,.retired summary:hover{background:#e1e7ec}
+.retired>div{position:absolute;z-index:1;top:110%;left:0;background:white;padding:.65cqw;border-radius:1cqw;box-shadow:0 .4cqw 2cqw #13181b24;width:25cqw}
+.retired b{justify-content:space-between}
+.retired-row{display:flex;flex-direction:column;align-items:flex-start;gap:.15cqw;padding:.25cqw 0}
+.retired-row .badge{padding-block:.15cqw}
+.retired-row small{margin-left:.85cqw;line-height:1.1;color:#56646d;font-size:1.15cqw}
