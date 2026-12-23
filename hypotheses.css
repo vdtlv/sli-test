@@ -15,7 +15,7 @@ nav details:has([aria-current]) summary{color:var(--accent);font-weight:600}
 #related,.search-results #hypotheses{margin-top:32px}
 .hyp-header a{margin-left:auto;color:var(--accent);font-weight:600}
 .hypothesis{margin-top:16px;padding:24px}
-.hyp-title h3{margin:0;font:600 20px/28px Display,Arial;letter-spacing:-.3px}
+.hyp-title h3{margin:0;font:600 20px/28px FactorySans,Arial,system-ui,sans-serif;letter-spacing:-.3px}
 .hyp-body{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;margin-top:18px;line-height:22px}
 .hyp-body p{color:var(--ink)}
 .hyp-body p+p{margin-top:12px}
@@ -25,7 +25,7 @@ nav details:has([aria-current]) summary{color:var(--accent);font-weight:600}
 .hyp-links a:hover{background:var(--mint)}
 .hyp-links svg{width:15px;height:15px}
 .metrics{border-left:1px solid var(--line);padding-left:24px}
-.metrics h4{margin:0 0 8px;font:600 14px/20px Display,Arial}
+.metrics h4{margin:0 0 8px;font:600 14px/20px FactorySans,Arial,system-ui,sans-serif}
 .metrics ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
 .metrics li{display:flex;align-items:baseline;gap:8px}
 .metrics li span{color:var(--accent);font:600 17px/20px Arial}

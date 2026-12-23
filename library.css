@@ -19,11 +19,11 @@ article>a{font-size:18px}
 .detail .sample{padding:32px 0;gap:20px}
 .detail .sample:first-of-type{background:var(--bg);border-radius:12px;margin-top:24px;padding-inline:16px}
 .detail .sample+.sample{border:0;margin:0;padding-bottom:12px}
-#catalog small{font:400 12px/16px Display,Arial}
-#catalog .field{font:600 14px/20px Display,Arial;gap:8px}
+#catalog small{font:400 12px/16px FactorySans,Arial,system-ui,sans-serif}
+#catalog .field{font:600 14px/20px FactorySans,Arial,system-ui,sans-serif;gap:8px}
 .field :is(input,select,textarea){
  width:100%;min-width:0;height:40px;border:1px solid var(--stroke);border-radius:10px;
- padding:0 12px;font:400 14px/20px Display,Arial;background:var(--paper);color:var(--ink)
+ padding:0 12px;font:400 14px/20px FactorySans,Arial,system-ui,sans-serif;background:var(--paper);color:var(--ink)
 }
 .field textarea{padding-block:10px;height:88px;resize:vertical}
 .field small{margin-top:-4px}
@@ -41,7 +41,7 @@ article>a{font-size:18px}
 .stack .field{width:100%}
 #catalog :is(.primary,.secondary,.link,.danger),#confirm button{
  height:var(--height,40px);border-radius:calc(var(--height,40px) / 4);
- padding-inline:16px;gap:8px;font:600 14px/20px Display,Arial
+ padding-inline:16px;gap:8px;font:600 14px/20px FactorySans,Arial,system-ui,sans-serif
 }
 #catalog .demo-line:last-child .secondary[aria-label]{width:40px;padding:0}
 #catalog :is(button,input):disabled{cursor:not-allowed}
@@ -82,7 +82,7 @@ input[role=switch]:hover:enabled{box-shadow:0 0 0 4px var(--mint)}
 .spec{display:flex;gap:16px;width:100%;align-items:center;flex-wrap:wrap}
 .spec small{width:140px}
 div.columns{width:100%;display:grid;grid-template-columns:repeat(12,1fr);gap:1.7%;padding:0 2.2%}
-.columns i,.tile,.shadow{font:400 12px Display,Arial;display:grid;place-items:center;background:var(--mint);color:var(--accent);height:56px}
+.columns i,.tile,.shadow{font:400 12px FactorySans,Arial,system-ui,sans-serif;display:grid;place-items:center;background:var(--mint);color:var(--accent);height:56px}
 .tile{width:44px;height:44px}
 .shadow{background:var(--paper);color:var(--ink);border-radius:10px;padding-inline:12px}
 .icons .sample svg{height:var(--icon,20px);width:var(--icon,20px)}

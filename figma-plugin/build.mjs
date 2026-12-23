@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 const read=path=>readFileSync(new URL(path,import.meta.url),'utf8')
-const css=['style.css','examples.css','screens/screen.css'].map(f=>read('../'+f)).join('\n').replace(/url\(fonts\/[^)]+\),/g,'')
+const css=['local-fonts.css','style.css','examples.css','screens/screen.css'].map(f=>read('../'+f)).join('\n').replace(/url\(fonts\/SBSansDisplay-(\w+)\.woff2\) format\("woff2"\)/g,(_,weight)=>weight==='Regular'?'local("SB Sans Display")':'local("SB Sans Display Semibold")')
 const titles=[1,2,3,4,5].map(n=>read('../screens/'+n+'.html').match(/<title>(.+)<\/title>/)[1])
 titles.push('Ошибки заполнения','Зависимые поля','Проверка данных','Правила оформления')
 writeFileSync(new URL('ui.html',import.meta.url),`<!doctype html><meta charset="utf-8">
