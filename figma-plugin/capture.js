@@ -26,6 +26,11 @@ function capture(el,parent){
  if(!r.width||!r.height)return null
  const style=getComputedStyle(el)
  const out={name:el.className||el.tagName,x:r.left-parent.left,y:r.top-parent.top,w:r.width,h:r.height}
+ if(el.tagName==='svg'){
+  out.name='Поиск'
+  out.svg=el.outerHTML
+  return out
+ }
  if(el.matches('.sber-logo')){
   out.name='Логотип'
   out.svg=atob(el.src.split(',')[1])

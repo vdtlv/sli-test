@@ -111,3 +111,15 @@ dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
 #openScreen:hover{text-decoration:underline}
 
 .mock .bar .sber-logo{width:19.2361cqw;height:auto}
+
+.mock .bar{height:3.65cqw;padding:0 1.9cqw;gap:.75cqw}
+.mock .bar .sber-logo{width:9.65cqw;height:auto;margin-right:auto}
+.bar-search,.profile,.bar-back{display:flex;align-items:center;justify-content:space-between;border-radius:.55cqw;background:#f2f5f8;color:#56646d;font:400 1cqw SB,Arial;height:2.05cqw;padding:0 .65cqw}
+.bar-search{width:25cqw;border:1px solid #dce3ea}
+.mock .bar-search svg{width:1.1cqw;height:1.1cqw}
+.profile{gap:.6cqw;padding-left:.24cqw}
+.profile b{display:grid;place-items:center;background:white;color:#13181b;border-radius:.38cqw;width:1.65cqw;height:1.65cqw;font-size:.85cqw}
+.bar-back{color:white;background:#087966}
+.mock .filters .type-filter{background:white;border:1px solid #ccd6dc;border-radius:.7cqw;padding:.65cqw 1cqw;margin-left:auto}
+.mock .filters+.split table{margin-top:0}
+.mock .filters+.split td{height:4.55cqw}

@@ -25,8 +25,8 @@ function productList(selected){
   return `<tr class="${selected&&!i?'picked':''}"><td><b>${name}</b></td><td>${['ДСЖ','НСЖ','ИСЖ'][i%3]}-0${16+i}</td><td>${i%3+1}.0</td><td>${status}</td><td>›</td></tr>`
  }).join('')
  return `<div class="line"><strong>Продукты</strong>${cta('＋ Создать продукт')}</div>
- <div class="filters">${filters}</div>
- <div class="split"><div class="sheet grow"><div class="line"><span class="box grow">⌕　Поиск по названию или коду</span><span class="box">Все типы　⌄</span></div>
+ <div class="filters">${filters}<span class="type-filter">Все типы　⌄</span></div>
+ <div class="split"><div class="sheet grow">
  <table><thead><tr><th>Название ↑</th><th>Код</th><th>Версия</th><th>Статус</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
  ${selected?`<div class="sheet preview">${pill('В продаже','green')}<h3>${demoName}</h3>Код продукта<b>ДСЖ-016</b>Версия<b>1.0</b>Дата начала продаж<b>01.12.2026</b>${cta('Открыть карточку →')}</div>`:''}</div>`
 }
@@ -54,5 +54,5 @@ function productCard(){
 const screenSizes=[[486,265],[503,265],[484,265],[503,264],[483,264]]
 function screenMarkup(scene,title){
  const content=scene<2?productList(scene===1):scene<4?creation(scene===3):productCard()
- return `<div class="mock" role="group" aria-label="Новый макет. ${title}"><div class="bar"><img class="sber-logo" src="${logoSource}" alt="СберСтрахование жизни"><span>Продукты</span><em>АА</em></div><div class="workspace">${content}</div></div>`
+ return `<div class="mock" role="group" aria-label="Новый макет. ${title}"><div class="bar"><img class="sber-logo" src="${logoSource}" alt="СберСтрахование жизни">${scene<2?'<div class="bar-search">Поиск<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#56646d" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></div>':'<div class="bar-back">К списку продуктов</div>'}<div class="profile"><b>АА</b>⌄</div></div><div class="workspace">${content}</div></div>`
 }

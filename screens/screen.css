@@ -1,7 +1,7 @@
 body{background:#f2f5f8}
 .canvas{container-type:inline-size;width:1440px}
 .canvas .mock{height:var(--height);min-height:0}
-.canvas .bar{height:5cqw}
+
 .canvas .workspace{padding-top:1.8cqw}
 .canvas .sheet{padding:2cqw}
 .canvas .rule{padding:1.45cqw 0}

@@ -209,10 +209,22 @@ dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
 
 .mock .bar .sber-logo{width:19.2361cqw;height:auto}
 
+.mock .bar{height:3.65cqw;padding:0 1.9cqw;gap:.75cqw}
+.mock .bar .sber-logo{width:9.65cqw;height:auto;margin-right:auto}
+.bar-search,.profile,.bar-back{display:flex;align-items:center;justify-content:space-between;border-radius:.55cqw;background:#f2f5f8;color:#56646d;font:400 1cqw SB,Arial;height:2.05cqw;padding:0 .65cqw}
+.bar-search{width:25cqw;border:1px solid #dce3ea}
+.mock .bar-search svg{width:1.1cqw;height:1.1cqw}
+.profile{gap:.6cqw;padding-left:.24cqw}
+.profile b{display:grid;place-items:center;background:white;color:#13181b;border-radius:.38cqw;width:1.65cqw;height:1.65cqw;font-size:.85cqw}
+.bar-back{color:white;background:#087966}
+.mock .filters .type-filter{background:white;border:1px solid #ccd6dc;border-radius:.7cqw;padding:.65cqw 1cqw;margin-left:auto}
+.mock .filters+.split table{margin-top:0}
+.mock .filters+.split td{height:4.55cqw}
+
 body{background:#f2f5f8}
 .canvas{container-type:inline-size;width:1440px}
 .canvas .mock{height:var(--height);min-height:0}
-.canvas .bar{height:5cqw}
+
 .canvas .workspace{padding-top:1.8cqw}
 .canvas .sheet{padding:2cqw}
 .canvas .rule{padding:1.45cqw 0}
@@ -264,8 +276,8 @@ function productList(selected){
   return `<tr class="${selected&&!i?'picked':''}"><td><b>${name}</b></td><td>${['ДСЖ','НСЖ','ИСЖ'][i%3]}-0${16+i}</td><td>${i%3+1}.0</td><td>${status}</td><td>›</td></tr>`
  }).join('')
  return `<div class="line"><strong>Продукты</strong>${cta('＋ Создать продукт')}</div>
- <div class="filters">${filters}</div>
- <div class="split"><div class="sheet grow"><div class="line"><span class="box grow">⌕　Поиск по названию или коду</span><span class="box">Все типы　⌄</span></div>
+ <div class="filters">${filters}<span class="type-filter">Все типы　⌄</span></div>
+ <div class="split"><div class="sheet grow">
  <table><thead><tr><th>Название ↑</th><th>Код</th><th>Версия</th><th>Статус</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
  ${selected?`<div class="sheet preview">${pill('В продаже','green')}<h3>${demoName}</h3>Код продукта<b>ДСЖ-016</b>Версия<b>1.0</b>Дата начала продаж<b>01.12.2026</b>${cta('Открыть карточку →')}</div>`:''}</div>`
 }
@@ -293,7 +305,7 @@ function productCard(){
 const screenSizes=[[486,265],[503,265],[484,265],[503,264],[483,264]]
 function screenMarkup(scene,title){
  const content=scene<2?productList(scene===1):scene<4?creation(scene===3):productCard()
- return `<div class="mock" role="group" aria-label="Новый макет. ${title}"><div class="bar"><img class="sber-logo" src="${logoSource}" alt="СберСтрахование жизни"><span>Продукты</span><em>АА</em></div><div class="workspace">${content}</div></div>`
+ return `<div class="mock" role="group" aria-label="Новый макет. ${title}"><div class="bar"><img class="sber-logo" src="${logoSource}" alt="СберСтрахование жизни">${scene<2?'<div class="bar-search">Поиск<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#56646d" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></div>':'<div class="bar-back">К списку продуктов</div>'}<div class="profile"><b>АА</b>⌄</div></div><div class="workspace">${content}</div></div>`
 }
 
 function mount(canvas,title){
@@ -344,6 +356,11 @@ function capture(el,parent){
  if(!r.width||!r.height)return null
  const style=getComputedStyle(el)
  const out={name:el.className||el.tagName,x:r.left-parent.left,y:r.top-parent.top,w:r.width,h:r.height}
+ if(el.tagName==='svg'){
+  out.name='Поиск'
+  out.svg=el.outerHTML
+  return out
+ }
  if(el.matches('.sber-logo')){
   out.name='Логотип'
   out.svg=atob(el.src.split(',')[1])
