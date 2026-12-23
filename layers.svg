@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220">
+<defs>
+<pattern id="grid" width="68" height="34" patternUnits="userSpaceOnUse"><path d="M0 17 34 0 68 17 34 34Z" fill="none" stroke="#009f88" stroke-opacity=".21" stroke-width=".8"/></pattern>
+<linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white"/></linearGradient>
+<mask id="mask"><path fill="url(#fade)" d="M0 0H420V220H0Z"/></mask>
+<linearGradient id="a" x2="1" y2=".6"><stop stop-color="#66f1ce"/><stop offset=".5" stop-color="#04c2a3"/><stop offset="1" stop-color="#008e83"/></linearGradient>
+<linearGradient id="b" x2=".95" y2=".5"><stop stop-color="#fff"/><stop offset=".52" stop-color="#b0ffeb" stop-opacity=".82"/><stop offset="1" stop-color="#57e4ca" stop-opacity=".7"/></linearGradient>
+<path id="tile" d="M-104 -7 -16 -51 Q0 -59 16 -51 L104 -7 Q118 0 104 7 L16 51 Q0 59 -16 51 L-104 7 Q-118 0 -104 -7Z"/>
+<filter id="blur" x="-50%" width="200%" y="-50%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect width="420" height="220" fill="url(#grid)" mask="url(#mask)"/>
+<g transform="translate(238 72)">
+<use href="#tile" y="91" fill="#008e83" opacity=".32" filter="url(#blur)"/>
+<use href="#tile" y="82" fill="#007366"/><use href="#tile" y="76" fill="url(#a)"/>
+<use href="#tile" y="45" fill="#0dbca4" opacity=".8"/><use href="#tile" y="39" fill="url(#b)" stroke="white"/>
+<use href="#tile" y="6" fill="#4adabf" opacity=".6"/><use href="#tile" fill="url(#b)" stroke="#fff" stroke-width="2"/>
+<g transform="matrix(1 .5 -1 .5 0 0)" fill="#008a77"><rect x="-29" y="-29" rx="5" width="25" height="25"/><rect x="4" y="-29" rx="5" width="25" height="25"/><rect x="-29" y="4" rx="5" width="25" height="25"/><rect x="4" y="4" rx="5" width="25" height="25"/></g></g>
+<path d="M97 62h10m-5 -5v10m251 80h10m-5 -5v10M368 34h10m-5 -5v10M82 167h10m-5 -5v10" stroke="#109c84" stroke-width="2"/>
+</svg>

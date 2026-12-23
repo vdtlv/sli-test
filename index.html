@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дизайн-система · Фабрика продуктов</title>
+<link rel="stylesheet" href="style.css">
+<aside>
+<a class="brand" href="#overview"><svg viewBox="0 0 36 36" width="36"><path fill="#077662" d="M1 24 18 15 35 24 18 34Z"/><path fill="#10b69c" d="M1 17 18 8 35 17 18 27Z"/><path fill="#48dfbd" d="M1 10 18 1 35 10 18 20Z"/></svg>Фабрика продуктов</a>
+<label class="search"><i data-i="search"></i><input type="search" aria-label="Поиск по библиотеке" placeholder="Поиск"><kbd>/</kbd></label>
+<nav></nav>
+</aside>
+<div id="shade"></div>
+<main>
+<header><button id="menu" aria-label="Меню" data-i="menu"></button><a href="#overview">Библиотека</a><i data-i="right"></i><span id="crumb">Обзор</span><button id="theme" aria-label="Сменить тему"></button></header>
+<div class="page">
+<section class="hero"><div class="version">UI KIT <span>v1.0</span></div><h1>Дизайн-система</h1><p>Компоненты и стили для сервиса<br>«Фабрика продуктов»</p></section>
+<div class="heading"><h2></h2><div class="seg"><button data-i="grid" aria-label="Сетка" title="Сетка"></button><button data-i="list" aria-label="Список" title="Список"></button></div></div>
+<div id="catalog"></div>
+</div>
+</main>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</html>
