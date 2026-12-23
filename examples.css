@@ -109,3 +109,5 @@ dialog .toolbar{position:sticky;top:0;left:0;background:var(--paper);z-index:1}
 .retired b{justify-content:space-between}
 #openScreen{color:var(--accent);font-size:13px;font-weight:500;padding:6px}
 #openScreen:hover{text-decoration:underline}
+
+.mock .bar .sber-logo{width:19.2361cqw;height:auto}

@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 const read=path=>readFileSync(new URL(path,import.meta.url),'utf8')
-const css=['style.css','examples.css','screens/screen.css'].map(f=>read('../'+f)).join('\n').replace(/,url\(fonts\/[^)]+\)/g,'')
+const css=['style.css','examples.css','screens/screen.css'].map(f=>read('../'+f)).join('\n').replace(/url\(fonts\/[^)]+\),/g,'')
 const titles=[1,2,3,4,5].map(n=>read('../screens/'+n+'.html').match(/<title>(.+)<\/title>/)[1])
 writeFileSync(new URL('ui.html',import.meta.url),`<!doctype html><meta charset="utf-8">
 <style>${css}
@@ -15,7 +15,7 @@ button{background:#087966;color:white;margin-top:15px}
 <button>Добавить фреймы</button><p id="report"></p><div id="source"></div>
 <script>
 const titles=${JSON.stringify(titles)}
-${read('../screens/shared.js')}
+${read('../screens/shared.js').replace("new URL('../logo.svg',document.currentScript.src).href",JSON.stringify('data:image/svg+xml;base64,'+Buffer.from(read('../logo.svg')).toString('base64')))}
 ${read('../screens/screen.js')}
 ${read('capture.js')}
 </script>`)

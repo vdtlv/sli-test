@@ -1,3 +1,4 @@
+const logoSource=new URL('../logo.svg',document.currentScript.src).href
 const demoName='Конструктор ДСЖ № 16'
 const pill=(text,kind='blue')=>'<span class="badge '+kind+'">'+text+'</span>'
 const cta=text=>'<span class="cta">'+text+'</span>'
@@ -53,5 +54,5 @@ function productCard(){
 const screenSizes=[[486,265],[503,265],[484,265],[503,264],[483,264]]
 function screenMarkup(scene,title){
  const content=scene<2?productList(scene===1):scene<4?creation(scene===3):productCard()
- return `<div class="mock" role="group" aria-label="Новый макет. ${title}"><div class="bar"><svg viewBox="0 0 36 36" width="36"><path fill="#077662" d="M1 24 18 15 35 24 18 34Z"/><path fill="#10b69c" d="M1 17 18 8 35 17 18 27Z"/><path fill="#48dfbd" d="M1 10 18 1 35 10 18 20Z"/></svg>Фабрика продуктов<span>Продукты</span><em>АА</em></div><div class="workspace">${content}</div></div>`
+ return `<div class="mock" role="group" aria-label="Новый макет. ${title}"><div class="bar"><img class="sber-logo" src="${logoSource}" alt="СберСтрахование жизни"><span>Продукты</span><em>АА</em></div><div class="workspace">${content}</div></div>`
 }

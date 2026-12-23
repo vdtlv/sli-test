@@ -1,6 +1,6 @@
-@font-face{font-family:SB;src:local("SB Sans Text"),url(fonts/SBSansText-Regular.woff2)}
-@font-face{font-family:SB;src:local("SB Sans Text Medium"),url(fonts/SBSansText-Medium.woff2);font-weight:500}
-@font-face{font-family:Display;src:local("SB Sans Display Semibold"),url(fonts/SBSansDisplay-SemiBold.woff2);font-weight:600}
+@font-face{font-family:SB;src:url(fonts/SBSansText-Regular.woff2),local("SB Sans Text")}
+@font-face{font-family:SB;src:url(fonts/SBSansText-Medium.woff2),local("SB Sans Text Medium");font-weight:500}
+@font-face{font-family:Display;src:url(fonts/SBSansDisplay-SemiBold.woff2),local("SB Sans Display Semibold");font-weight:600}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{--bg:#f6f8fa;--paper:white;--ink:#13181b;--muted:#606d79;--line:#e1e6eb;--soft:#f0f3f6;--accent:#087966;--mint:#def7f0;--rail:254px;font:14px/20px SB,Arial,sans-serif;margin:0;background:var(--bg);color:var(--ink)}
@@ -90,3 +90,6 @@ input[role=switch]:checked:before{transform:translateX(18px)}
 .rows:not(.detail) article{padding:14px 20px}
 .rows:not(.detail) .sample{min-height:0;justify-content:flex-start;padding:12px 0 0}
 @media(max-width:370px){.hero{background-image:linear-gradient(106deg,#e1f8f2,#c7f6eb)}}
+
+.brand .sber-logo{width:calc(100% - 6px);height:auto}
+.dark .brand .sber-logo{background:white;padding:8px;border-radius:8px}
