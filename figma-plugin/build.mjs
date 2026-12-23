@@ -1,0 +1,21 @@
+import {readFileSync,writeFileSync} from 'node:fs'
+const read=path=>readFileSync(new URL(path,import.meta.url),'utf8')
+const css=['style.css','examples.css','screens/screen.css'].map(f=>read('../'+f)).join('\n').replace(/,url\(fonts\/[^)]+\)/g,'')
+const titles=[1,2,3,4,5].map(n=>read('../screens/'+n+'.html').match(/<title>(.+)<\/title>/)[1])
+writeFileSync(new URL('ui.html',import.meta.url),`<!doctype html><meta charset="utf-8">
+<style>${css}
+body{padding:20px;background:white;color:#13181b;overflow:hidden}
+label{margin:10px 0}input{accent-color:#087966}select,button{width:100%;padding:10px;font:inherit;border-radius:9px}
+button{background:#087966;color:white;margin-top:15px}
+#source{position:absolute;left:-5000px;top:0}
+#report{font-size:12px;color:#56646d;margin:8px 0}
+</style>
+<div id="choices"></div>
+<select aria-label="Размер"><option value="original">Как в тестовом</option><option value="large">Ширина 1440 px</option></select>
+<button>Добавить фреймы</button><p id="report"></p><div id="source"></div>
+<script>
+const titles=${JSON.stringify(titles)}
+${read('../screens/shared.js')}
+${read('../screens/screen.js')}
+${read('capture.js')}
+</script>`)
